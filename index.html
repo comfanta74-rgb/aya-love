@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ömrim ❤️ 👑 | عالم آية (قرقوشه)</title>
+  <title>عالم آية (قرقوشه) | Ömrim ❤️ 👑</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --pink-deep: #d81b60;
-      --pink-bright: #ff3e7f;
-      --pink-soft: #ff85ad;
-      --pink-pastel: #ffe4ee;
-      --gold-rich: #ffb703;
-      --text-dark: #4a0e2e;
-      --text-mid: #7a1c4b;
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(255, 62, 127, 0.35);
+      --bg-main: radial-gradient(circle at top, #2a0d3b 0%, #14071d 50%, #09030d 100%);
+      --card-glass: rgba(32, 14, 46, 0.68);
+      --pink-accent: #ff477e;
+      --pink-soft: #ff85a1;
+      --gold-accent: #ffd166;
+      --text-white: #fff5f8;
+      --text-muted: #d8bfd8;
+      --border-subtle: rgba(255, 133, 161, 0.25);
     }
 
     * {
@@ -32,49 +31,41 @@
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 35%, #ff758c 70%, #ff7eb3 100%);
-      background-size: 300% 300%;
-      animation: pinkGradientShift 12s ease infinite;
-      color: var(--text-dark);
+      background: var(--bg-main);
+      color: var(--text-white);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    @keyframes pinkGradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* حاوية القلوب والورود والتيجان المتساقطة والمتطايرة */
-    #particles-container {
+    /* قلوب متساقطة هادية في الخلفية */
+    #hearts-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 5;
+      z-index: 1;
       overflow: hidden;
     }
 
-    .floating-item {
+    .bg-heart {
       position: absolute;
-      animation: floatUpDown linear forwards;
-      filter: drop-shadow(0 4px 8px rgba(216, 27, 96, 0.35));
+      top: -30px;
+      animation: softFall linear forwards;
+      opacity: 0.65;
     }
 
-    @keyframes floatUpDown {
-      0% { transform: translateY(105vh) scale(0.7) rotate(0deg); opacity: 0; }
-      15% { opacity: 1; }
-      50% { transform: translateY(45vh) scale(1.15) rotate(180deg); }
-      85% { opacity: 0.95; }
-      100% { transform: translateY(-12vh) scale(0.9) rotate(360deg); opacity: 0; }
+    @keyframes softFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
 
-    /* 1. شاشة القفل البينك المبهجة */
+    /* شاشة القفل الأصلية */
     #lock-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #ffd1e3 0%, #ff758c 65%, #e91e63 100%);
+      background: radial-gradient(circle at center, #2d0f40 0%, #0a040e 100%);
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -85,58 +76,57 @@
 
     #lock-screen.unlocked {
       opacity: 0;
-      transform: scale(1.08);
+      transform: scale(1.06);
       pointer-events: none;
     }
 
-    .lock-box {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(20px);
-      border: 2px solid #fff;
-      box-shadow: 0 20px 50px rgba(216, 27, 96, 0.35), 0 0 30px rgba(255, 255, 255, 0.6);
-      border-radius: 32px;
+    .lock-card {
+      background: rgba(28, 12, 40, 0.84);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 71, 126, 0.22);
+      border-radius: 28px;
       padding: 40px 28px;
-      max-width: 420px;
+      max-width: 410px;
       width: 100%;
       text-align: center;
     }
 
-    .lock-crown {
-      font-size: 3.5rem;
+    .lock-icon {
+      font-size: 3rem;
       margin-bottom: 10px;
-      animation: heartbeat 1.4s infinite ease-in-out;
+      animation: pulseHeart 1.8s infinite ease-in-out;
     }
 
-    @keyframes heartbeat {
+    @keyframes pulseHeart {
       0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.18); }
-      50% { transform: scale(1.05); }
-      75% { transform: scale(1.22); }
+      50% { transform: scale(1.14); }
     }
 
     .lock-title {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 900;
-      color: var(--pink-deep);
+      background: linear-gradient(135deg, #fff, var(--gold-accent), var(--pink-soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
     }
 
-    .lock-sub {
-      color: var(--text-mid);
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 24px;
+    .lock-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
     }
 
     .pass-input {
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 18px;
-      border: 2px solid var(--pink-soft);
-      background: #fff5f8;
-      color: var(--pink-deep);
-      font-size: 1.3rem;
-      font-weight: 900;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-subtle);
+      background: rgba(12, 5, 18, 0.85);
+      color: var(--gold-accent);
+      font-size: 1.2rem;
+      font-weight: 700;
       text-align: center;
       letter-spacing: 2px;
       outline: none;
@@ -145,601 +135,314 @@
     }
 
     .pass-input:focus {
-      border-color: var(--pink-deep);
-      box-shadow: 0 0 18px rgba(255, 62, 127, 0.4);
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 15px rgba(255, 209, 102, 0.35);
     }
 
     .unlock-btn {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border: none;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #ff3e7f, #d81b60);
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink-accent), #c9184a);
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 900;
+      font-size: 1.1rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.4);
-      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 10px 25px rgba(255, 71, 126, 0.4);
+      transition: 0.25s;
     }
 
     .unlock-btn:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 15px 30px rgba(216, 27, 96, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 71, 126, 0.6);
     }
 
     .error-msg {
-      color: #c9184a;
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-top: 12px;
-      min-height: 22px;
-    }
-
-    /* 2. مشهد الافتتاح السينمائي المستقل (Ömrim ❤️ 👑 + الشاب والفتاة + الشوكولاتة والوردة) */
-    #intro-stage {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #fff0f6 0%, #ff85ad 55%, #ff3e7f 100%);
-      z-index: 8888;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 35px 15px 25px;
-      overflow: hidden;
-      transition: opacity 1s ease, transform 1s ease;
-    }
-
-    #intro-stage.fade-out {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    /* كلمة Ömrim لوحدها متوهجة وتطلع وتنزل */
-    .omrim-hero-wrapper {
-      text-align: center;
-      z-index: 10;
-      margin-top: 10px;
-      animation: floatOmrim 2.4s ease-in-out infinite;
-    }
-
-    @keyframes floatOmrim {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-16px) scale(1.07); }
-    }
-
-    .omrim-mega-title {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(2.8rem, 8vw, 5.2rem);
-      font-weight: 900;
-      color: #fff;
-      text-shadow:
-        0 0 15px #ff1e6e,
-        0 0 30px #ff3e7f,
-        0 0 55px #ffd166,
-        0 6px 12px rgba(136, 14, 79, 0.45);
-      letter-spacing: 3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .omrim-decor-row {
-      font-size: 2rem;
-      margin-top: 6px;
-      letter-spacing: 8px;
-      animation: pulseDecor 1.3s infinite alternate;
-    }
-
-    @keyframes pulseDecor {
-      from { transform: scale(0.95); opacity: 0.85; }
-      to { transform: scale(1.12); opacity: 1; }
-    }
-
-    /* مسرح الشخصيات والشوكولاتة والوردة */
-    .romance-scene {
-      position: relative;
-      width: 100%;
-      max-width: 760px;
-      height: 310px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 10;
-    }
-
-    /* الشاب يدخل من الشمال */
-    .boy-actor {
-      position: absolute;
-      left: -220px;
-      bottom: 10px;
-      width: 170px;
-      transition: left 1.8s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 12;
-    }
-
-    .romance-scene.meet .boy-actor {
-      left: calc(50% - 175px);
-    }
-
-    /* الفتاة تدخل من اليمين */
-    .girl-actor {
-      position: absolute;
-      right: -220px;
-      bottom: 10px;
-      width: 170px;
-      transition: right 1.8s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 12;
-    }
-
-    .romance-scene.meet .girl-actor {
-      right: calc(50% - 175px);
-    }
-
-    /* ذراع الشاب المخفية ورا ضهره ثم تطلع لقدام */
-    .boy-arm-hidden {
-      transform-origin: 75px 115px;
-      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transform: rotate(-48deg);
-    }
-
-    .romance-scene.present .boy-arm-hidden {
-      transform: rotate(18deg);
-    }
-
-    /* علبة الشوكولاتة والوردة اللي بيطلعوا من ورا ضهره */
-    .gift-bundle {
-      position: absolute;
-      left: calc(50% - 58px);
-      bottom: 115px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      opacity: 0;
-      transform: scale(0.2) translateX(-45px);
-      transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 20;
-    }
-
-    .romance-scene.present .gift-bundle {
-      opacity: 1;
-      transform: scale(1.1) translateX(0);
-    }
-
-    .gift-rose {
-      font-size: 2.5rem;
-      margin-bottom: -8px;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
-      animation: swayRose 1.5s infinite ease-in-out;
-    }
-
-    @keyframes swayRose {
-      0%, 100% { transform: rotate(-8deg); }
-      50% { transform: rotate(8deg); }
-    }
-
-    /* علبة الشوكولاتة المقفولة اللي بتتفتح مرة واحدة */
-    .choco-box-container {
-      position: relative;
-      width: 92px;
-      height: 68px;
-      perspective: 600px;
-    }
-
-    .choco-base {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #5c2a18, #3b170b);
-      border: 3px solid #ffd166;
-      border-radius: 14px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      padding: 7px;
-      box-shadow: 0 10px 22px rgba(59, 23, 11, 0.45);
-    }
-
-    .choco-piece {
-      background: radial-gradient(circle at 30% 30%, #8d4930, #4a1e0e);
-      border-radius: 50%;
-      border: 1px solid #d4a373;
-    }
-
-    .choco-lid {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #d81b60, #ad1457);
-      border: 3px solid #ffd166;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffd166;
-      font-size: 1.5rem;
-      font-weight: 900;
-      transform-origin: top center;
-      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
-    }
-
-    /* فتح غطاء علبة الشوكولاتة */
-    .romance-scene.open-choco .choco-lid {
-      transform: rotateX(155deg) translateY(-18px);
-      opacity: 0.15;
-    }
-
-    .choco-sparkles {
-      position: absolute;
-      top: -28px;
-      font-size: 1.5rem;
-      opacity: 0;
-      transition: 0.5s;
-    }
-
-    .romance-scene.open-choco .choco-sparkles {
-      opacity: 1;
-      animation: popUpSparkle 1s ease-out forwards;
-    }
-
-    @keyframes popUpSparkle {
-      0% { transform: translateY(10px) scale(0.5); opacity: 0; }
-      60% { transform: translateY(-18px) scale(1.3); opacity: 1; }
-      100% { transform: translateY(-28px) scale(1); opacity: 1; }
-    }
-
-    .skip-intro-btn {
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--pink-deep);
-      border: 2px solid var(--pink-deep);
-      padding: 8px 22px;
-      border-radius: 30px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
+      color: #ff758f;
       font-size: 0.9rem;
-      cursor: pointer;
-      z-index: 20;
-      transition: 0.25s;
+      margin-top: 12px;
+      min-height: 20px;
     }
 
-    .skip-intro-btn:hover {
-      background: var(--pink-deep);
-      color: #fff;
-    }
-
-    /* 3. شريط التنقل السريع */
-    .quick-nav {
-      position: sticky;
-      top: 10px;
-      z-index: 800;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 9px 16px;
-      margin: 0 auto 14px;
-      max-width: 940px;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(16px);
-      border: 2px solid rgba(255, 62, 127, 0.35);
-      border-radius: 40px;
-      box-shadow: 0 8px 25px rgba(216, 27, 96, 0.18);
-    }
-
-    .quick-nav a {
-      color: var(--pink-deep);
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 20px;
-      transition: 0.25s;
-    }
-
-    .quick-nav a:hover {
-      background: var(--pink-bright);
-      color: #fff;
-    }
-
-    /* 4. المحتوى الرئيسي للموقع */
+    /* المحتوى الرئيسي */
     #main-content {
       display: none;
       position: relative;
       z-index: 2;
-      padding: 14px 0 120px;
+      padding-bottom: 110px;
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    .hero {
+    /* قسم البداية والترحيب ومشهد الشوكولاتة والوردة */
+    .hero-section {
       text-align: center;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(16px);
-      border: 2px solid #fff;
-      border-radius: 32px;
-      padding: 42px 20px 34px;
-      box-shadow: 0 15px 40px rgba(216, 27, 96, 0.2);
-      margin-top: 10px;
+      padding: 45px 15px 25px;
     }
 
-    .omrim-badge {
+    .omrim-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, #ff3e7f, #ff758c);
-      color: #fff;
-      padding: 8px 26px;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.16), rgba(255, 71, 126, 0.22));
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      padding: 9px 26px;
       border-radius: 50px;
-      box-shadow: 0 8px 20px rgba(255, 62, 127, 0.35);
-      margin-bottom: 16px;
-      animation: floatOmrim 2.5s infinite ease-in-out;
+      box-shadow: 0 0 28px rgba(255, 209, 102, 0.25);
+      margin-bottom: 14px;
+      animation: omrimPop 1s ease-out forwards;
     }
 
-    .omrim-word {
+    @keyframes omrimPop {
+      0% { opacity: 0; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .omrim-text {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       font-weight: 900;
-      color: #fff;
+      color: var(--gold-accent);
       letter-spacing: 1.5px;
+      text-shadow: 0 0 14px rgba(255, 209, 102, 0.45);
     }
 
-    .hero-name {
-      font-size: clamp(2.1rem, 5vw, 3.3rem);
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 900;
-      color: var(--pink-deep);
-      margin-bottom: 12px;
-      text-shadow: 0 2px 10px rgba(255, 62, 127, 0.2);
+      background: linear-gradient(to left, #ffffff, #ffd166, #ff85a1, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+      margin-bottom: 10px;
     }
 
-    .hero-subtitle {
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .hero-sub {
       font-family: 'Amiri', serif;
-      font-size: 1.42rem;
-      color: var(--text-mid);
-      max-width: 720px;
-      margin: 0 auto 22px;
+      font-size: 1.38rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 20px;
       line-height: 1.85;
-      font-weight: 700;
     }
 
-    .voice-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #ffe4ee;
-      border: 1.5px solid var(--pink-bright);
-      padding: 8px 20px;
-      border-radius: 30px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--pink-deep);
+    /* مسرح المشهد الرومانسي: الولد والبنت والشوكولاتة الحقيقية والوردة */
+    .couple-stage {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      height: 250px;
+      margin: 10px auto 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
     }
 
-    .equalizer {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
+    /* الولد يطلع من الشمال */
+    .boy-char {
+      position: absolute;
+      left: -160px;
+      bottom: 8px;
+      width: 145px;
+      transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
     }
 
-    .equalizer span {
-      width: 3px;
-      background: var(--pink-deep);
-      border-radius: 3px;
-      animation: eq 0.8s infinite ease-in-out;
+    .couple-stage.step-meet .boy-char {
+      left: calc(50% - 145px);
     }
 
-    .equalizer span:nth-child(2) { animation-delay: 0.2s; }
-    .equalizer span:nth-child(3) { animation-delay: 0.4s; }
-    .equalizer span:nth-child(4) { animation-delay: 0.15s; }
+    /* البنت تطلع من اليمين */
+    .girl-char {
+      position: absolute;
+      right: -160px;
+      bottom: 8px;
+      width: 145px;
+      transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
 
-    @keyframes eq {
-      0%, 100% { height: 4px; }
-      50% { height: 16px; }
+    .couple-stage.step-meet .girl-char {
+      right: calc(50% - 145px);
+    }
+
+    /* ذراع الولد اللي بتتمد بالهدية */
+    .boy-gift-arm {
+      transform-origin: 70px 108px;
+      transform: rotate(-45deg);
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .couple-stage.step-choco .boy-gift-arm {
+      transform: rotate(12deg);
+    }
+
+    /* الشوكولاتة الحقيقية اللي تتحط في إيديها أول ما يتقال Ömrim */
+    .real-chocolate {
+      position: absolute;
+      left: calc(50% - 34px);
+      bottom: 104px;
+      width: 68px;
+      height: 44px;
+      opacity: 0;
+      transform: scale(0.3) translateX(-35px);
+      transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 12;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    /* تتحرك لحد إيد البنت */
+    .couple-stage.step-choco .real-chocolate {
+      opacity: 1;
+      transform: scale(1) translateX(22px);
+    }
+
+    /* الوردة الحمراء تطلع بعدها وتتحط في إيديها */
+    .real-rose {
+      position: absolute;
+      left: calc(50% - 22px);
+      bottom: 138px;
+      width: 48px;
+      height: 58px;
+      opacity: 0;
+      transform: scale(0.3) translateX(-35px) rotate(-25deg);
+      transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 13;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+    }
+
+    .couple-stage.step-rose .real-rose {
+      opacity: 1;
+      transform: scale(1.05) translateX(26px) rotate(12deg);
+    }
+
+    .stage-caption {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 8, 30, 0.78);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--gold-accent);
+      white-space: nowrap;
+      z-index: 15;
     }
 
     /* عناوين الأقسام */
-    .section-block {
-      margin: 55px 0;
-      scroll-margin-top: 75px;
+    .section {
+      margin: 52px 0;
     }
 
-    .section-header {
+    .sec-head {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
-    .section-header h2 {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 8px 26px;
-      border-radius: 50px;
-      font-size: 1.7rem;
+    .sec-head h2 {
+      font-size: 1.75rem;
       font-weight: 900;
-      color: var(--pink-deep);
-      box-shadow: 0 6px 20px rgba(216, 27, 96, 0.15);
-      margin-bottom: 8px;
+      color: var(--gold-accent);
+      margin-bottom: 5px;
     }
 
-    .section-header p {
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.02rem;
-      text-shadow: 0 1px 6px rgba(136, 14, 79, 0.45);
+    .sec-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
     /* عداد الحب */
     .counter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 16px;
-      background: var(--card-bg);
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 14px;
+      background: var(--card-glass);
       backdrop-filter: blur(14px);
-      border: 2px solid #fff;
-      border-radius: 28px;
-      padding: 26px 20px;
-      box-shadow: 0 12px 35px rgba(216, 27, 96, 0.18);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
     }
 
-    .counter-box {
-      background: linear-gradient(145deg, #fff, #ffe6f0);
-      border: 1.5px solid var(--pink-soft);
-      border-radius: 20px;
-      padding: 18px 10px;
+    .c-box {
+      background: rgba(14, 6, 22, 0.65);
+      border: 1px solid rgba(255, 209, 102, 0.22);
+      border-radius: 18px;
+      padding: 15px 10px;
       text-align: center;
-      transition: transform 0.3s;
     }
 
-    .counter-box:hover {
-      transform: translateY(-5px);
-      border-color: var(--pink-deep);
-    }
-
-    .counter-num {
+    .c-num {
       display: block;
-      font-size: 2.15rem;
+      font-size: 1.95rem;
       font-weight: 900;
-      color: var(--pink-deep);
+      color: var(--pink-accent);
     }
 
-    .counter-label {
-      font-size: 0.95rem;
-      color: var(--text-mid);
-      font-weight: 800;
-    }
-
-    /* محطات حكايتنا Timeline */
-    .timeline {
-      position: relative;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 10px 0;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      right: 22px;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: #fff;
-      border-radius: 4px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-right: 58px;
-      margin-bottom: 22px;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      right: 9px;
-      top: 18px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--pink-deep);
-      border: 3px solid #fff;
-      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-    }
-
-    .timeline-card {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
-      border: 2px solid #fff;
-      border-radius: 22px;
-      padding: 20px 24px;
-      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.14);
-      transition: 0.3s;
-    }
-
-    .timeline-card:hover {
-      transform: translateX(-5px);
-      border-color: var(--pink-bright);
-    }
-
-    .timeline-date {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #fff;
-      background: var(--pink-bright);
-      padding: 3px 14px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-
-    .timeline-card h3 {
-      font-size: 1.22rem;
-      margin-bottom: 6px;
-      color: var(--pink-deep);
-      font-weight: 900;
-    }
-
-    .timeline-card p {
-      color: var(--text-dark);
-      font-size: 0.98rem;
-      line-height: 1.75;
+    .c-lbl {
+      font-size: 0.9rem;
+      color: var(--gold-accent);
       font-weight: 600;
     }
 
-    /* معرض الصور */
+    /* ألبوم الصور */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 16px;
     }
 
     .photo-card {
-      background: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 10px 10px 14px;
-      box-shadow: 0 12px 28px rgba(216, 27, 96, 0.2);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      border-radius: 18px;
+      padding: 9px 9px 13px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease, border-color 0.3s ease;
       cursor: pointer;
-      overflow: hidden;
     }
 
     .photo-card:hover {
-      transform: translateY(-7px) scale(1.03);
-      box-shadow: 0 18px 38px rgba(216, 27, 96, 0.38);
+      transform: translateY(-5px);
+      border-color: var(--gold-accent);
     }
 
     .photo-card img {
       width: 100%;
-      height: 240px;
+      height: 235px;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 12px;
       display: block;
     }
 
-    .photo-caption {
-      margin-top: 10px;
+    .photo-cap {
+      margin-top: 9px;
       text-align: center;
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--pink-deep);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffe3ec;
     }
 
     /* Lightbox لتكبير الصور */
     #lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(74, 14, 46, 0.92);
+      background: rgba(6, 2, 12, 0.92);
       backdrop-filter: blur(10px);
       z-index: 10000;
       display: none;
@@ -756,289 +459,198 @@
     #lightbox img {
       max-width: 92vw;
       max-height: 78vh;
-      border-radius: 20px;
-      border: 4px solid #fff;
-      box-shadow: 0 0 40px rgba(255, 133, 173, 0.6);
+      border-radius: 18px;
+      border: 2px solid var(--gold-accent);
     }
 
-    #lightbox-caption {
-      margin-top: 14px;
-      font-size: 1.2rem;
-      color: #fff;
-      font-weight: 800;
+    #lightbox-cap {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      color: var(--gold-accent);
+      font-weight: 700;
     }
 
     #lightbox-close {
       position: absolute;
-      top: 22px;
-      left: 25px;
-      background: #fff;
-      color: var(--pink-deep);
+      top: 20px;
+      left: 24px;
+      background: var(--pink-accent);
+      color: #fff;
       border: none;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      font-size: 1.3rem;
-      font-weight: 900;
+      font-size: 1.2rem;
       cursor: pointer;
     }
 
     /* الفيديوهات */
     .videos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 22px;
     }
 
-    .video-frame {
-      background: rgba(255, 255, 255, 0.88);
-      border: 3px solid #fff;
-      border-radius: 26px;
-      padding: 14px;
-      box-shadow: 0 15px 38px rgba(216, 27, 96, 0.24);
+    .video-card {
+      background: linear-gradient(145deg, rgba(40, 16, 56, 0.8), rgba(16, 7, 26, 0.9));
+      border: 1.5px solid rgba(255, 209, 102, 0.4);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
-    .video-frame video {
+    .video-card video {
       width: 100%;
-      border-radius: 18px;
+      border-radius: 14px;
       max-height: 420px;
       background: #000;
       display: block;
     }
 
-    .video-label {
+    .video-cap {
       text-align: center;
-      margin-top: 12px;
-      font-weight: 900;
-      color: var(--pink-deep);
-      font-size: 1.08rem;
-    }
-
-    /* مولد أسباب الحب التفاعلي */
-    .reasons-box {
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid #fff;
-      border-radius: 28px;
-      padding: 34px 24px;
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto;
-      box-shadow: 0 15px 38px rgba(216, 27, 96, 0.2);
-    }
-
-    .reason-display {
-      font-family: 'Amiri', serif;
-      font-size: 1.65rem;
+      margin-top: 10px;
       font-weight: 700;
-      color: var(--pink-deep);
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 14px 0 24px;
-      padding: 16px;
-      background: #fff0f6;
-      border-radius: 20px;
-      border: 2px dashed var(--pink-soft);
-      line-height: 1.7;
+      color: var(--gold-accent);
+      font-size: 1rem;
     }
 
-    .magic-btn {
-      background: linear-gradient(135deg, #ff3e7f, #d81b60);
+    /* لمسة بسيطة: زر سبب جديد لحبي ليكي */
+    .mini-reason-card {
+      background: var(--card-glass);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 22px;
+      padding: 24px 20px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .reason-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
       color: #fff;
-      border: none;
-      padding: 14px 32px;
-      border-radius: 50px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(216, 27, 96, 0.35);
-      transition: transform 0.25s, box-shadow 0.25s;
+      margin-bottom: 16px;
+      line-height: 1.75;
     }
 
-    .magic-btn:hover {
-      transform: scale(1.06);
-      box-shadow: 0 12px 30px rgba(216, 27, 96, 0.5);
+    .reason-btn {
+      background: linear-gradient(135deg, var(--gold-accent), #f77f00);
+      color: #1a0826;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .reason-btn:hover {
+      transform: scale(1.05);
     }
 
     /* أظرف افتحي لما */
     .letters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
 
-    .envelope-card {
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid #fff;
-      border-radius: 22px;
-      padding: 22px;
+    .env-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
       cursor: pointer;
-      transition: 0.35s;
-      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.14);
-    }
-
-    .envelope-card:hover {
-      border-color: var(--pink-bright);
-      transform: translateY(-4px);
-    }
-
-    .envelope-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 900;
-      font-size: 1.08rem;
-      color: var(--pink-deep);
-    }
-
-    .envelope-body {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
-      color: var(--text-dark);
-      font-weight: 600;
-      line-height: 1.85;
-      font-size: 0.98rem;
-    }
-
-    .envelope-card.open .envelope-body {
-      max-height: 380px;
-      opacity: 1;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1.5px dashed var(--pink-soft);
-    }
-
-    /* قسم رسائل ما قبل النوم */
-    .bedtime-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    .bedtime-card {
-      background: rgba(255, 255, 255, 0.9);
-      border: 2px solid #fff;
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(216, 27, 96, 0.16);
       transition: 0.3s;
     }
 
-    .bedtime-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--pink-bright);
+    .env-card:hover {
+      border-color: var(--pink-accent);
+      transform: translateY(-3px);
+    }
+
+    .env-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-accent);
+    }
+
+    .env-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.35s ease;
+      color: #f8e1ec;
+      line-height: 1.85;
+      font-size: 0.96rem;
+    }
+
+    .env-card.open .env-body {
+      max-height: 340px;
+      opacity: 1;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* همسات ما قبل النوم */
+    .bedtime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .bedtime-card {
+      background: linear-gradient(155deg, rgba(28, 13, 52, 0.82), rgba(44, 16, 58, 0.72));
+      border: 1px solid rgba(255, 133, 161, 0.3);
+      border-radius: 22px;
+      padding: 22px;
     }
 
     .bedtime-card h3 {
-      color: var(--pink-deep);
-      font-size: 1.2rem;
-      font-weight: 900;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: var(--gold-accent);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
     }
 
     .bedtime-card p {
       font-family: 'Amiri', serif;
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.9;
-      color: var(--text-dark);
+      font-size: 1.28rem;
+      line-height: 1.85;
+      color: #f3e5f5;
     }
 
-    /* قائمة أمنياتنا سوا */
-    .bucket-list {
-      max-width: 740px;
+    /* الرسالة الختامية العميقة */
+    .deep-card {
+      background: linear-gradient(160deg, rgba(38, 15, 54, 0.85), rgba(16, 6, 24, 0.92));
+      border: 1.5px solid rgba(255, 209, 102, 0.38);
+      border-radius: 26px;
+      padding: 34px 26px;
+      max-width: 800px;
       margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    .bucket-item {
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid #fff;
-      border-radius: 18px;
-      padding: 15px 20px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text-dark);
-      transition: 0.25s;
-    }
-
-    .bucket-item:hover {
-      border-color: var(--pink-bright);
-    }
-
-    .bucket-check {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 2px solid var(--pink-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: #fff;
-      background: transparent;
-      flex-shrink: 0;
-      transition: 0.25s;
-    }
-
-    .bucket-item.done .bucket-check {
-      background: var(--pink-deep);
-    }
-
-    .bucket-item.done span {
-      text-decoration: line-through;
-      opacity: 0.65;
-    }
-
-    /* الرسائل العميقة وميثاق الحب الختامي */
-    .deep-notes-wrapper {
-      display: grid;
-      gap: 24px;
-      max-width: 840px;
-      margin: 0 auto;
-    }
-
-    .deep-letter {
-      background: rgba(255, 255, 255, 0.92);
-      border: 2.5px solid #fff;
-      border-radius: 30px;
-      padding: 36px 28px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(216, 27, 96, 0.22);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
-    .deep-letter h3 {
-      color: var(--pink-bright);
-      font-size: 1.45rem;
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
-
-    .deep-letter p {
+    .deep-card p {
       font-family: 'Amiri', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 2.05;
-      color: var(--text-dark);
+      font-size: 1.42rem;
+      line-height: 2;
+      color: #fff0f5;
       margin-bottom: 16px;
     }
 
-    .signature {
-      font-size: 1.35rem;
+    .sign {
+      font-size: 1.25rem;
       font-weight: 900;
-      color: var(--pink-deep);
-      margin-top: 14px;
+      color: var(--gold-accent);
+      margin-top: 10px;
     }
 
     /* شريط مشغل الموسيقى السفلي */
@@ -1048,402 +660,280 @@
       left: 50%;
       transform: translateX(-50%);
       width: 94%;
-      max-width: 660px;
-      background: rgba(255, 255, 255, 0.94);
+      max-width: 640px;
+      background: rgba(22, 9, 34, 0.92);
       backdrop-filter: blur(16px);
-      border: 2px solid var(--pink-bright);
+      border: 1px solid rgba(255, 209, 102, 0.42);
       border-radius: 50px;
-      padding: 10px 20px;
+      padding: 9px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      z-index: 900;
-      box-shadow: 0 10px 30px rgba(216, 27, 96, 0.3);
-    }
-
-    .track-info {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      overflow: hidden;
+      z-index: 900;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
     }
 
     .track-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--pink-deep);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-accent);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .player-controls {
+    .controls {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
 
-    .ctrl-btn {
-      background: var(--pink-bright);
-      border: none;
+    .c-btn {
+      background: rgba(255, 71, 126, 0.24);
+      border: 1px solid rgba(255, 71, 126, 0.5);
       color: #fff;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: 0.2s;
     }
 
-    .ctrl-btn:hover {
-      background: var(--pink-deep);
-      transform: scale(1.08);
+    .c-btn:hover {
+      background: var(--pink-accent);
     }
   </style>
 </head>
 <body>
 
-  <!-- حاوية القلوب والورود والتيجان المتطايرة -->
-  <div id="particles-container"></div>
+  <div id="hearts-bg"></div>
 
-  <!-- 1. شاشة القفل -->
+  <!-- شاشة القفل (مرنة: تقبل أي صيغة فيها 16 و 8 و 24 أو 2024) -->
   <div id="lock-screen">
-    <div class="lock-box">
-      <div class="lock-crown">👑💖</div>
+    <div class="lock-card">
+      <div class="lock-icon">👑❤️</div>
       <h1 class="lock-title">عالم آية (قرقوشه)</h1>
-      <p class="lock-sub">اكتبي تاريخ بداية أجمل حكاية في عمري عشان الباب يفتحلك</p>
-      <input type="text" id="password-input" class="pass-input" placeholder="DD/M/YYYY" autocomplete="off" />
-      <button class="unlock-btn" onclick="checkPassword()">افتحي قلبي 💖</button>
-      <div id="error-msg" class="error-msg"></div>
+      <p class="lock-desc">اكتبي تاريخ بداية أجمل حكاية في عمري عشان الباب يفتحلك</p>
+      <input type="text" id="pass-input" class="pass-input" placeholder="16/8/2024" autocomplete="off" />
+      <button class="unlock-btn" onclick="unlockSite()">افتحي قلبي 💖</button>
+      <div id="err-msg" class="error-msg"></div>
     </div>
   </div>
 
-  <!-- 2. مشهد الافتتاح المستقل (Ömrim ❤️ 👑 لوحدها + الشاب والفتاة + الشوكولاتة والوردة) -->
-  <div id="intro-stage">
-    <div class="omrim-hero-wrapper">
-      <div class="omrim-mega-title">
-        <span>Ömrim</span>
-        <span>❤️ 👑</span>
-      </div>
-      <div class="omrim-decor-row">💖 🌹 ✨ 👑 💕 🍫 ❤️</div>
-    </div>
-
-    <div class="romance-scene" id="romance-scene">
-      <!-- الشاب يدخل من الشمال (بدون دقن ولا نضارة) ومخبي إيده ورا ضهره -->
-      <svg class="boy-actor" viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg">
-        <!-- أرجل -->
-        <rect x="65" y="175" width="18" height="70" rx="8" fill="#1e293b"/>
-        <rect x="92" y="175" width="18" height="70" rx="8" fill="#1e293b"/>
-        <!-- حذاء -->
-        <rect x="63" y="238" width="26" height="12" rx="6" fill="#ffffff"/>
-        <rect x="90" y="238" width="26" height="12" rx="6" fill="#ffffff"/>
-        <!-- الجسم (قميص أنيق) -->
-        <rect x="58" y="95" width="60" height="86" rx="20" fill="#2563eb"/>
-        <!-- الرقبة والرأس -->
-        <rect x="78" y="75" width="20" height="24" rx="8" fill="#f1c27d"/>
-        <circle cx="88" cy="52" r="28" fill="#f1c27d"/>
-        <!-- شعر ناعم مرتب -->
-        <path d="M60 48 C60 22, 116 22, 116 48 C110 34, 66 34, 60 48 Z" fill="#1f1f1f"/>
-        <!-- عين وابتسامة -->
-        <circle cx="98" cy="50" r="3.5" fill="#1f1f1f"/>
-        <path d="M92 62 Q99 68 105 61" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <!-- الذراع اللي بتتحرك من ورا الضهر لقدام -->
-        <g class="boy-arm-hidden">
-          <rect x="76" y="108" width="56" height="16" rx="8" fill="#f1c27d"/>
-        </g>
-      </svg>
-
-      <!-- الهدية: وردة وعلبة شوكولاتة بتتفتح مرة واحدة -->
-      <div class="gift-bundle">
-        <div class="choco-sparkles">💖 ✨ 👑 💖</div>
-        <div class="gift-rose">🌹</div>
-        <div class="choco-box-container">
-          <div class="choco-base">
-            <div class="choco-piece"></div>
-            <div class="choco-piece"></div>
-            <div class="choco-piece"></div>
-            <div class="choco-piece"></div>
-            <div class="choco-piece"></div>
-            <div class="choco-piece"></div>
-          </div>
-          <div class="choco-lid">❤️</div>
-        </div>
-      </div>
-
-      <!-- الفتاة تدخل من اليمين -->
-      <svg class="girl-actor" viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg">
-        <!-- شعر طويل -->
-        <path d="M58 50 C52 100, 128 100, 122 50 Z" fill="#2c1608"/>
-        <!-- فستان بينك -->
-        <path d="M68 95 L112 95 L128 195 L52 195 Z" fill="#ff3e7f"/>
-        <!-- أرجل -->
-        <rect x="72" y="195" width="14" height="50" rx="7" fill="#f1c27d"/>
-        <rect x="94" y="195" width="14" height="50" rx="7" fill="#f1c27d"/>
-        <!-- حذاء -->
-        <rect x="66" y="238" width="22" height="11" rx="5" fill="#d81b60"/>
-        <rect x="88" y="238" width="22" height="11" rx="5" fill="#d81b60"/>
-        <!-- الرقبة والرأس -->
-        <rect x="81" y="75" width="18" height="22" rx="8" fill="#f1c27d"/>
-        <circle cx="90" cy="52" r="26" fill="#f1c27d"/>
-        <!-- تاج صغير فوق رأسها -->
-        <text x="76" y="24" font-size="22">👑</text>
-        <!-- عين وابتسامة فرحة -->
-        <circle cx="80" cy="50" r="3.5" fill="#1f1f1f"/>
-        <path d="M74 61 Q81 68 88 61" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <!-- ذراع ممدودة تستلم الهدية -->
-        <rect x="44" y="112" width="42" height="14" rx="7" fill="#f1c27d" transform="rotate(-15 80 115)"/>
-      </svg>
-    </div>
-
-    <button class="skip-intro-btn" onclick="finishIntroStage()">دخول لعالمنا 💖 ⬅</button>
-  </div>
-
-  <!-- 3. المحتوى الرئيسي للموقع -->
+  <!-- المحتوى الرئيسي -->
   <div id="main-content">
-    
-    <!-- شريط تنقل سريع -->
-    <nav class="quick-nav">
-      <a href="#sec-counter">⏳ عدادنا</a>
-      <a href="#sec-timeline">✨ حكايتنا</a>
-      <a href="#sec-gallery">📸 صورنا</a>
-      <a href="#sec-videos">🎬 فيديوهاتنا</a>
-      <a href="#sec-reasons">💝 أسباب حبي</a>
-      <a href="#sec-letters">💌 افتحي لما</a>
-      <a href="#sec-bedtime">🌙 قبل ما تنامي</a>
-      <a href="#sec-bucket">🌟 أمنياتنا</a>
-      <a href="#sec-deep">👑 رسالتي ليكي</a>
-    </nav>
-
     <div class="container">
 
-      <!-- الهيرو -->
-      <header class="hero">
-        <div class="omrim-badge">
-          <span class="omrim-word">Ömrim</span>
-          <span>❤️ 👑</span>
+      <!-- البداية + مشهد الولد والبنت + الشوكولاتة الحقيقية والوردة مع كلمة Ömrim -->
+      <header class="hero-section">
+        <div class="omrim-pill">
+          <span class="omrim-text">Ömrim</span>
+          <span style="font-size: 1.45rem;">❤️ 👑</span>
         </div>
-        <h1 class="hero-name">آية (قرقوشه) .. ملكة قلبي</h1>
-        <p class="hero-subtitle">
+
+        <h1 class="hero-title">آية (قرقوشه) .. ملكة قلبي</h1>
+
+        <!-- مسرح الولد والبنت والشوكولاتة الحقيقية والوردة -->
+        <div class="couple-stage" id="couple-stage">
+          <div class="stage-caption" id="stage-caption">هدية خاصة لـ Ömrim ❤️ 👑</div>
+
+          <!-- الولد من الشمال (بدون دقن ولا نضارة) -->
+          <svg class="boy-char" viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="58" y="160" width="16" height="65" rx="7" fill="#1e293b"/>
+            <rect x="82" y="160" width="16" height="65" rx="7" fill="#1e293b"/>
+            <rect x="56" y="218" width="23" height="10" rx="5" fill="#ffffff"/>
+            <rect x="80" y="218" width="23" height="10" rx="5" fill="#ffffff"/>
+            <rect x="52" y="88" width="52" height="78" rx="18" fill="#2563eb"/>
+            <rect x="70" y="70" width="16" height="20" rx="7" fill="#f1c27d"/>
+            <circle cx="78" cy="48" r="24" fill="#f1c27d"/>
+            <path d="M54 44 C54 20, 102 20, 102 44 C96 32, 60 32, 54 44 Z" fill="#18181b"/>
+            <circle cx="87" cy="46" r="3" fill="#18181b"/>
+            <path d="M81 56 Q87 62 93 56" stroke="#b91c1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <g class="boy-gift-arm">
+              <rect x="70" y="102" width="48" height="14" rx="7" fill="#f1c27d"/>
+            </g>
+          </svg>
+
+          <!-- شوكولاتة حقيقية بتفاصيلها تتحط في إيد البنت أول ما يتقال Ömrim -->
+          <svg class="real-chocolate" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+            <!-- غلاف الشوكولاتة الذهبي والأحمر المفتوح -->
+            <path d="M8 22 L42 14 L46 68 L10 62 Z" fill="#d90429" stroke="#ffd166" stroke-width="2"/>
+            <path d="M36 15 L52 12 L54 68 L38 67 Z" fill="#ffd166"/>
+            <!-- لوح الشوكولاتة البني الحقيقي بمربعاته البارزة -->
+            <rect x="46" y="14" width="66" height="52" rx="6" fill="#4a2011" stroke="#2b1006" stroke-width="2"/>
+            <!-- مربعات الشوكولاتة -->
+            <rect x="52" y="20" width="16" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
+            <rect x="72" y="20" width="16" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
+            <rect x="92" y="20" width="14" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
+            <rect x="52" y="42" width="16" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
+            <rect x="72" y="42" width="16" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
+            <rect x="92" y="42" width="14" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
+          </svg>
+
+          <!-- وردة حمراء حقيقية تتحط في إيديها بعد الشوكولاتة -->
+          <svg class="real-rose" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- ساق وأوراق خضراء -->
+            <path d="M40 42 Q38 70 42 95" stroke="#2d6a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M40 66 Q24 58 20 68 Q30 74 40 68 Z" fill="#40916c"/>
+            <path d="M41 58 Q56 50 60 60 Q50 66 41 60 Z" fill="#40916c"/>
+            <!-- بتلات الوردة الحمراء -->
+            <circle cx="40" cy="30" r="18" fill="#9d0208"/>
+            <path d="M25 28 C25 12, 55 12, 55 28 C55 42, 25 42, 25 28 Z" fill="#d00000"/>
+            <path d="M30 26 C30 16, 50 16, 50 26 C50 36, 30 36, 30 26 Z" fill="#e85d04" opacity="0.35"/>
+            <path d="M33 25 C35 19, 45 19, 47 25 C45 31, 35 31, 33 25 Z" fill="#ffba08" opacity="0.25"/>
+          </svg>
+
+          <!-- البنت من اليمين -->
+          <svg class="girl-char" viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 46 C46 92, 114 92, 108 46 Z" fill="#2c1608"/>
+            <path d="M60 88 L100 88 L114 180 L46 180 Z" fill="#ff477e"/>
+            <rect x="64" y="180" width="12" height="45" rx="6" fill="#f1c27d"/>
+            <rect x="84" y="180" width="12" height="45" rx="6" fill="#f1c27d"/>
+            <rect x="59" y="218" width="19" height="10" rx="5" fill="#d81b60"/>
+            <rect x="79" y="218" width="19" height="10" rx="5" fill="#d81b60"/>
+            <rect x="72" y="70" width="16" height="20" rx="7" fill="#f1c27d"/>
+            <circle cx="80" cy="48" r="23" fill="#f1c27d"/>
+            <text x="68" y="22" font-size="19">👑</text>
+            <circle cx="71" cy="46" r="3" fill="#18181b"/>
+            <path d="M66 56 Q72 62 78 56" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- إيد البنت ممدودة تستلم الشوكولاتة والوردة -->
+            <rect x="38" y="106" width="38" height="13" rx="6" fill="#f1c27d" transform="rotate(-12 72 108)"/>
+          </svg>
+        </div>
+
+        <p class="hero-sub">
           من يوم <strong>16/8/2024</strong> والدنيا كلها اتغيرت في عيني.. كل صورة هنا، وكل أغنية، وكل كلمة اتعملت مخصوص عشان تفضل شاهدة إني بحبك النهاردة وبكرة ولآخر العمر.
         </p>
-        <div class="voice-status-pill">
-          <div class="equalizer"><span></span><span></span><span></span><span></span></div>
-          <span id="status-text">أجمل أغاني حبنا شغالة ليكي يا Ömrim ❤️ 👑</span>
-        </div>
       </header>
 
       <!-- عداد الحب -->
-      <section class="section-block" id="sec-counter">
-        <div class="section-header">
+      <section class="section">
+        <div class="sec-head">
           <h2>⏳ كل ثانية وإنتي معايا</h2>
-          <p>عداد حبنا شغال من أول لحظة بدأت فيها حكايتنا (16 أغسطس 2024)</p>
+          <p>عداد حبنا شغال من أول لحظة بدأت فيها حكايتنا (16/8/2024)</p>
         </div>
         <div class="counter-grid">
-          <div class="counter-box"><span class="counter-num" id="days">0</span><span class="counter-label">يوم حب</span></div>
-          <div class="counter-box"><span class="counter-num" id="hours">0</span><span class="counter-label">ساعة سعادة</span></div>
-          <div class="counter-box"><span class="counter-num" id="minutes">0</span><span class="counter-label">دقيقة دفا</span></div>
-          <div class="counter-box"><span class="counter-num" id="seconds">0</span><span class="counter-label">ثانية عشق</span></div>
+          <div class="c-box"><span class="c-num" id="days">0</span><span class="c-lbl">يوم حب</span></div>
+          <div class="c-box"><span class="c-num" id="hours">0</span><span class="c-lbl">ساعة سعادة</span></div>
+          <div class="c-box"><span class="c-num" id="minutes">0</span><span class="c-lbl">دقيقة دفا</span></div>
+          <div class="c-box"><span class="c-num" id="seconds">0</span><span class="c-lbl">ثانية عشق</span></div>
         </div>
       </section>
 
-      <!-- محطات حكايتنا -->
-      <section class="section-block" id="sec-timeline">
-        <div class="section-header">
-          <h2>✨ محطات في حكايتنا</h2>
-          <p>حاجات عمري ما هنساها طول ما فيا نفس</p>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot">👑</div>
-            <div class="timeline-card">
-              <span class="timeline-date">16 / 8 / 2024</span>
-              <h3>بداية العمر الحقيقي</h3>
-              <p>اليوم اللي دخلتي فيه حياتي وبقيتي "قرقوشه" قلبي وروحي، ومن ساعتها وأنا حاسس إني ملكت الدنيا وما فيها.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot">💖</div>
-            <div class="timeline-card">
-              <span class="timeline-date">أول ضحكة من القلب</span>
-              <h3>لما عيونك بتلمع</h3>
-              <p>اكتشفت إن ضحكتك لوحدها كفيلة تمسح أي تعب أو ضغط في يومي، وإن وجودك جنبي هو أماني الحقيقي.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot">🌊</div>
-            <div class="timeline-card">
-              <span class="timeline-date">ذكرياتنا سوا</span>
-              <h3>كل خروجة وكل صورة</h3>
-              <p>كل لحظة قضيناها مع بعض، وكل صورة اتصورناها سوا بقت ذكرى محفورة في قلبي قبل ما تتحفظ هنا.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot">💍</div>
-            <div class="timeline-card">
-              <span class="timeline-date">المستقبل كله</span>
-              <h3>وعدي ليكي</h3>
-              <p>إن المكان ده يفضل يكبر بينا، ونملاه صور وفيديوهات لحد ما نحقق كل أحلامنا في بيت واحد.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- معرض الـ 19 صورة -->
-      <section class="section-block" id="sec-gallery">
-        <div class="section-header">
-          <h2>📸 ألبوم ذكرياتنا (19 لحظة من الجنة)</h2>
+      <!-- ألبوم الـ 19 صورة -->
+      <section class="section">
+        <div class="sec-head">
+          <h2>📸 ألبوم ذكرياتنا</h2>
           <p>اضغطي على أي صورة عشان تشوفيها بالحجم الكامل</p>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
       </section>
 
-      <!-- قسم الفيديوهات -->
-      <section class="section-block" id="sec-videos">
-        <div class="section-header">
+      <!-- الفيديوهات -->
+      <section class="section">
+        <div class="sec-head">
           <h2>🎬 أحلى لحظاتنا بالفيديو</h2>
           <p>لقطات بتتحرك فيها الروح والضحكة الحلوة</p>
         </div>
         <div class="videos-grid">
-          <div class="video-frame">
-            <video controls playsinline preload="metadata" onplay="pauseBgMusic()" onpause="resumeBgMusic()" onended="resumeBgMusic()">
+          <div class="video-card">
+            <video controls playsinline preload="metadata" onplay="pauseBg()" onpause="resumeBg()" onended="resumeBg()">
               <source src="video.mp4" type="video/mp4">
             </video>
-            <div class="video-label">ذكرى ما تتنسيش ❤️ 👑</div>
+            <div class="video-cap">ذكرى ما تتنسيش ❤️ 👑</div>
           </div>
-          <div class="video-frame">
-            <video controls playsinline preload="metadata" onplay="pauseBgMusic()" onpause="resumeBgMusic()" onended="resumeBgMusic()">
+          <div class="video-card">
+            <video controls playsinline preload="metadata" onplay="pauseBg()" onpause="resumeBg()" onended="resumeBg()">
               <source src="video2.mp4" type="video/mp4">
             </video>
-            <div class="video-label">أجمل أوقاتي معاكي ✨💖</div>
+            <div class="video-cap">أجمل أوقاتي معاكي ✨💖</div>
           </div>
         </div>
       </section>
 
-      <!-- مولد أسباب الحب التفاعلي -->
-      <section class="section-block" id="sec-reasons">
-        <div class="section-header">
+      <!-- زيادة بسيطة: سبب من أسباب حبي ليكي -->
+      <section class="section">
+        <div class="sec-head">
           <h2>💝 ليه بحبك يا قرقوشه؟</h2>
-          <p>كل ما تدوسي على الزرار هيطلعلك سبب من قلبي</p>
         </div>
-        <div class="reasons-box">
-          <div class="reason-display" id="reason-text">
-            عشان إنتي أرق وأحن إنسانة شافتها عيني في الدنيا كلها ❤️ 👑
-          </div>
-          <button class="magic-btn" onclick="nextReason()">قولي سبب تاني ✨</button>
+        <div class="mini-reason-card">
+          <div class="reason-text" id="reason-text">عشان ضحكتك بتنسيني أي هم أو تعب في الدنيا ❤️ 👑</div>
+          <button class="reason-btn" onclick="nextReason()">سبب تاني من قلبي ✨</button>
         </div>
       </section>
 
       <!-- أظرف افتحي لما -->
-      <section class="section-block" id="sec-letters">
-        <div class="section-header">
-          <h2>💌 أظرف سرية.. افتحيها وقت ما تحتاجيها</h2>
+      <section class="section">
+        <div class="sec-head">
+          <h2>💌 افتحي لما...</h2>
           <p>اضغطي على أي ظرف عشان تقرئي الرسالة اللي جواه</p>
         </div>
         <div class="letters-grid">
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>🥺 افتحي لما توحشيني</span><span>📩</span></div>
-            <div class="envelope-body">لو فتحتي الرسالة دي فإنتي وحشاني أكتر بكتير مما تتخيلي.. غمضي عينك ثانية وافتكري إني دايماً معاكي وبفكر فيكي في كل لحظة، ومفيش مسافة تقدر تبعد قلبي عنك ولا تشغلني عنك.</div>
+          <div class="env-card" onclick="this.classList.toggle('open')">
+            <div class="env-head"><span>🥺 افتحي لما توحشيني</span><span>📩</span></div>
+            <div class="env-body">لو فتحتي الرسالة دي فإنتي وحشاني أكتر بكتير مما تتخيلي.. غمضي عينك ثانية وافتكري إني دايماً معاكي وبفكر فيكي في كل لحظة، ومفيش مسافة تقدر تبعد قلبي عنك.</div>
           </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>😔 افتحي لما تكوني مضايقة أو زعلانة</span><span>📩</span></div>
-            <div class="envelope-body">حقك على قلبي من أي حاجة تزعلك يا قرقوشه.. الدنيا كلها متسواش دمعة واحدة من عيونك الحلوين. اهدي وابتسمي عشان ضحكتك هي اللي بتنور حياتي، وأنا دايماً في ضهرك وسندك.</div>
+          <div class="env-card" onclick="this.classList.toggle('open')">
+            <div class="env-head"><span>😔 افتحي لما تكوني مضايقة</span><span>📩</span></div>
+            <div class="env-body">حقك على قلبي من أي حاجة تزعلك يا قرقوشه.. الدنيا كلها متسواش دمعة واحدة من عيونك الحلوين. اهدي وابتسمي عشان ضحكتك هي اللي بتنور حياتي.</div>
           </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>😊 افتحي لما تكوني مبسوطة</span><span>📩</span></div>
-            <div class="envelope-body">يا رب دايماً مبسوطة وضحكتك مالية الدنيا! فرحتك هي فرحتي الكبيرة، وربنا يديم عليكي السعادة ويجعلني دايماً سبب فيها وميحرمنيش من لمعة عيونك وإنتي فرحانة.</div>
+          <div class="env-card" onclick="this.classList.toggle('open')">
+            <div class="env-head"><span>😊 افتحي لما تكوني مبسوطة</span><span>📩</span></div>
+            <div class="env-body">يا رب دايماً مبسوطة وضحكتك مالية الدنيا! فرحتك هي فرحتي الكبيرة، وربنا يديم عليكي السعادة ويجعلني دايماً سبب فيها.</div>
           </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>🌙 افتحي قبل ما تنامي</span><span>📩</span></div>
-            <div class="envelope-body">تصبحي على ألف خير يا ست البنات ويا ملكة قلبي.. نامي وإنتي مطمنة إن في حد بيحبك حب ملوش حدود وبيدعيلك في كل صلاة، وإنك آخر حاجة بفكر فيها قبل ما أنام وأول حاجة بتيجي في بالي لما أصحى.</div>
+          <div class="env-card" onclick="this.classList.toggle('open')">
+            <div class="env-head"><span>🌙 افتحي قبل ما تنامي</span><span>📩</span></div>
+            <div class="env-body">تصبحي على ألف خير يا ست البنات ويا ملكة قلبي.. نامي وإنتي مطمنة إن في حد بيحبك حب ملوش حدود وبيدعيلك في كل صلاة.</div>
           </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>👑 افتحي لما تحسي إنك ملكة</span><span>📩</span></div>
-            <div class="envelope-body">إنتي مش بس تحسي، إنتي فعلاً ملكة متوجة على عرش قلبي يا Ömrim ❤️ 👑، ومفيش واحدة في الدنيا تقدر تاخد مكانك ولا نص نظرة من عيني.. إنتي الكل في الكل.</div>
+          <div class="env-card" onclick="this.classList.toggle('open')">
+            <div class="env-head"><span>👑 افتحي لما تحسي إنك ملكة</span><span>📩</span></div>
+            <div class="env-body">إنتي فعلاً ملكة متوجة على عرش قلبي يا Ömrim ❤️ 👑، ومفيش واحدة في الدنيا تقدر تاخد مكانك ولا نص نظرة من عيني.</div>
           </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>💍 افتحي لما تفكري في مستقبلنا</span><span>📩</span></div>
-            <div class="envelope-body">بوعدك قدام ربنا وقدامك إني هعمل المستحيل عشان أجمعنا في بيت واحد يملأه الحب والدفا، ونحكي لولادنا عن حكايتنا اللي بدأت في 16/8/2024.</div>
-          </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>🔥 افتحي لما تغيري عليا</span><span>📩</span></div>
-            <div class="envelope-body">اطمني يا مجنونة قلبي.. عيني مش شايفة غيرك وقلبي مقفول بمفتاحك إنتي وبس. إنتي البداية والنهاية، وغيرتك عليا بتفرحني عشان بتحسسني قد إيه أنا غالي عندك.</div>
-          </div>
-          <div class="envelope-card" onclick="this.classList.toggle('open')">
-            <div class="envelope-header"><span>🌅 افتحي أول ما تصحي من النوم</span><span>📩</span></div>
-            <div class="envelope-body">صباح الخير على أجمل وش في الدنيا.. يا رب يومك النهاردة يكون حلو وهادي زي قلبك، وافتكري إنك وحشاني من أول ثانية فتحتي فيها عينك.</div>
+          <div class="env-card" onclick="this.classList.toggle('open')">
+            <div class="env-head"><span>💍 افتحي لما تفكري في مستقبلنا</span><span>📩</span></div>
+            <div class="env-body">بوعدك قدام ربنا وقدامك إني هعمل المستحيل عشان أجمعنا في بيت واحد يملأه الحب والدفا، ونحكي لولادنا عن حكايتنا اللي بدأت في 16/8/2024.</div>
           </div>
         </div>
       </section>
 
-      <!-- همسات قبل ما تنامي -->
-      <section class="section-block" id="sec-bedtime">
-        <div class="section-header">
+      <!-- همسات تقرأيها قبل ما تنامي -->
+      <section class="section">
+        <div class="sec-head">
           <h2>🌙 همسات ليكي قبل ما تنامي</h2>
-          <p>اقرئي الكلام ده كل ليلة قبل ما تغمضي عينك عشان تنامي وإنتي مطمنة</p>
+          <p>اقرئي الكلام ده كل ليلة قبل ما تغمضي عينك</p>
         </div>
         <div class="bedtime-grid">
           <div class="bedtime-card">
-            <h3>✨ أول همسة: أمانك معايا</h3>
-            <p>
-              قبل ما تنامي النهاردة، سيبي أي قلق أو تعب من يومك ورا ضهرك.. افتكري إن ليكي حبيب وسند بيحبك أكتر من نفسه، وبيدعي ربنا يحفظك من كل شر ويخليكي ليه طول العمر.
-            </p>
+            <h3>✨ أمانك معايا</h3>
+            <p>قبل ما تنامي النهاردة، سيبي أي قلق أو تعب من يومك ورا ضهرك.. افتكري إن ليكي حبيب وسند بيحبك أكتر من نفسه، وبيدعي ربنا يحفظك ويخليكي ليه طول العمر.</p>
           </div>
           <div class="bedtime-card">
-            <h3>💖 تاني همسة: إنتي في بالي</h3>
-            <p>
-              لو حسيتي في أي لحظة بالليل إنك لوحدك، حطي إيدك على قلبك وهتحسي بيا جنبك.. إنتي ساكنة جوه روحي يا قرقوشه، ومفيش ليلة بتعدي غير وصورتك وضحكتك ماليين خيالي.
-            </p>
+            <h3>💖 إنتي في بالي</h3>
+            <p>لو حسيتي في أي لحظة بالليل إنك لوحدك، حطي إيدك على قلبك وهتحسي بيا جنبك.. إنتي ساكنة جوه روحي يا قرقوشه، ومفيش ليلة بتعدي غير وصورتك مالية خيالي.</p>
           </div>
           <div class="bedtime-card">
-            <h3>👑 تالت همسة: تصبحي على جنة</h3>
-            <p>
-              نامي مرتاحة البال يا Ömrim ❤️ 👑، ويا رب تحلمي بأجمل حاجات نفسك فيها، وتصحي بكرة وإنتي في أحسن حال.. بحبك النهاردة، وبكرة، وبعد مية سنة.
-            </p>
+            <h3>👑 تصبحي على جنة</h3>
+            <p>نامي مرتاحة البال يا Ömrim ❤️ 👑، ويا رب تحلمي بأجمل حاجات نفسك فيها، وتصحي بكرة وإنتي في أحسن حال.. بحبك النهاردة وبكرة وبعد مية سنة.</p>
           </div>
         </div>
       </section>
 
-      <!-- قائمة أمنياتنا سوا -->
-      <section class="section-block" id="sec-bucket">
-        <div class="section-header">
-          <h2>🌟 أحلامنا وأمنياتنا سوا</h2>
-          <p>علّمي صح على كل حاجة هنعملها مع بعض إن شاء الله</p>
-        </div>
-        <div class="bucket-list" id="bucket-list">
-          <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span>نسافر سوا لأجمل مكان على البحر ونشوف الغروب إيد في إيد 🌅</span></div>
-          <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span>نحتفل بذكرى حبنا كل سنة وإحنا في بيتنا سوا 🏠❤️</span></div>
-          <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span>نتصور 1000 صورة جديدة ونملى الموقع ده ذكريات متخلصش 📸</span></div>
-          <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span>نحقق كل طموحاتنا ونجاحاتنا وإحنا ساندين بعض طول العمر 👑</span></div>
-          <div class="bucket-item" onclick="toggleBucket(this)"><div class="bucket-check">✓</div><span>نطلع عمرة سوا ونشكر ربنا إنه جمعنا ببعض في الحلال 🕋🤍</span></div>
-        </div>
-      </section>
-
-      <!-- الرسائل العميقة في الآخر خالص -->
-      <section class="section-block" id="sec-deep">
-        <div class="section-header">
-          <h2>👑 رسائل من أعماق قلبي ليكي</h2>
-          <p>كلام هيفضل مكتوب هنا عشان يثبتلك إن حبي ليكي ملوش نهاية</p>
-        </div>
-        <div class="deep-notes-wrapper">
-          <div class="deep-letter">
-            <h3>إلى أجمل نعمة رزقني بيها ربنا..</h3>
-            <p>
-              "يا آية.. يا قرقوشة قلبي وروحي، لو قعدت أكتب كلام الحب كله مش هيكفي أوصف غلاوتك عندي. إنتي مش مجرد حبيبتي، إنتي بنتي وصحبتي وأهلي وكل دنيتي. من يوم 16/8/2024 وإنتي غيرتي كل حاجة في حياتي للأجمل، خليتيني أحب الدنيا عشان إنتي فيها."
-            </p>
-          </div>
-
-          <div class="deep-letter">
-            <h3>وعد وميثاق حب بينا..</h3>
-            <p>
-              "بوعدك إني هفضل جنبك في الحلوة قبل المرة، وفي تعبك قبل راحتك، وإني عمري ما هسمح لحاجة تكسر بخاطرك أو تطفي لمعة عيونك. إنتي ملكة قلبي يا Ömrim ❤️ 👑، وهتفضلي طول العمر أغلى إنسانة في حياتي."
-            </p>
-            <div class="signature">حبيبك للأبد.. إسلام ❤️ 👑</div>
-          </div>
+      <!-- الرسالة العميقة في الآخر خالص -->
+      <section class="section">
+        <div class="deep-card">
+          <p>
+            "يا آية.. يا قرقوشة قلبي وروحي، لو قعدت أكتب كلام الحب كله مش هيكفي أوصف غلاوتك عندي. إنتي مش مجرد حبيبتي، إنتي بنتي وصحبتي وأهلي وكل دنيتي. ربنا يخليكي ليا نعمة في حياتي وميحرمنيش من صوتك ولا ضحكتك أبداً."
+          </p>
+          <p>
+            "بوعدك إني هفضل جنبك في الحلوة قبل المرة، وفي تعبك قبل راحتك، وهتفضلي طول العمر ملكة قلبي يا Ömrim ❤️ 👑."
+          </p>
+          <div class="sign">حبيبك للأبد.. إسلام ❤️ 👑</div>
         </div>
       </section>
 
@@ -1454,7 +944,7 @@
   <div id="lightbox" onclick="closeLightbox()">
     <button id="lightbox-close" onclick="closeLightbox()">✕</button>
     <img id="lightbox-img" src="" alt="ذكرى">
-    <div id="lightbox-caption"></div>
+    <div id="lightbox-cap"></div>
   </div>
 
   <!-- مشغل الصوت والموسيقى -->
@@ -1462,168 +952,163 @@
   <audio id="bg-audio" preload="auto"></audio>
 
   <div class="music-bar" id="music-bar" style="display:none;">
-    <div class="track-info">
-      <span>🎵</span>
-      <span class="track-title" id="track-title">أجمل أغانينا ليكي ❤️ 👑</span>
-    </div>
-    <div class="player-controls">
-      <button class="ctrl-btn" onclick="prevTrack()" title="السابق">⏮</button>
-      <button class="ctrl-btn" id="play-pause-btn" onclick="togglePlayPause()" title="تشغيل/إيقاف">⏸</button>
-      <button class="ctrl-btn" onclick="nextTrack()" title="التالي">⏭</button>
+    <div class="track-title" id="track-title">🎵 رسالة Ömrim ❤️ 👑</div>
+    <div class="controls">
+      <button class="c-btn" onclick="prevTrack()" title="السابق">⏮</button>
+      <button class="c-btn" id="play-btn" onclick="togglePlay()" title="تشغيل/إيقاف">⏸</button>
+      <button class="c-btn" onclick="nextTrack()" title="التالي">⏭</button>
     </div>
   </div>
 
   <script>
-    // ترتيب الأغاني الرومانسي المتناسق مع جو الموقع (بعد انترو 3.mpeg)
+    // ترتيب الأغاني الهادئ والمتناسق مع القراءة والصور (بعد انترو 3.mpeg)
     const playlist = [
-      { file: '1.mpeg',  title: 'أغنية حبنا #1 (بداية حكايتنا) 💖' },
-      { file: '2.mpeg',  title: 'أغنية حبنا #2 (ملكة قلبي) 👑' },
-      { file: '4.mpeg',  title: 'أغنية حبنا #3 (أجمل إحساس) ❤️' },
-      { file: '5.mpeg',  title: 'أغنية حبنا #4 (ضحكتك بالدنيا) ✨' },
-      { file: '6.mpeg',  title: 'أغنية حبنا #5 (قرقوشة روحي) 🌹' },
-      { file: '7.mpeg',  title: 'أغنية حبنا #6 (عشقي الأبدي) 💕' },
-      { file: '8.mpeg',  title: 'أغنية حبنا #7 (نور حياتي) 🌟' },
-      { file: '9.mpeg',  title: 'أغنية حبنا #8 (معاكي للأبد) 💞' },
-      { file: '10.mpeg', title: 'أغنية حبنا #9 (أمان قلبي) 🌸' },
-      { file: '11.mpeg', title: 'أغنية حبنا #10 (كل دنيتي) 💓' }
+      { file: '1.mpeg',  title: '🎵 أغنية حبنا #1 ❤️' },
+      { file: '2.mpeg',  title: '🎵 أغنية حبنا #2 💖' },
+      { file: '4.mpeg',  title: '🎵 أغنية حبنا #3 👑' },
+      { file: '5.mpeg',  title: '🎵 أغنية حبنا #4 ✨' },
+      { file: '6.mpeg',  title: '🎵 أغنية حبنا #5 🌹' },
+      { file: '7.mpeg',  title: '🎵 أغنية حبنا #6 💕' },
+      { file: '8.mpeg',  title: '🎵 أغنية حبنا #7 🌟' },
+      { file: '9.mpeg',  title: '🎵 أغنية حبنا #8 💞' },
+      { file: '10.mpeg', title: '🎵 أغنية حبنا #9 🌸' },
+      { file: '11.mpeg', title: '🎵 أغنية حبنا #10 💓' }
     ];
 
-    let currentTrackIndex = 0;
-    let isIntroActive = false;
-    let wasPlayingBeforeVideo = false;
-    let introTimers = [];
+    let trackIdx = 0;
+    let introPlaying = false;
+    let wasPlaying = false;
 
     const introAudio = document.getElementById('intro-audio');
     const bgAudio = document.getElementById('bg-audio');
 
-    document.getElementById('password-input').addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') checkPassword();
+    document.getElementById('pass-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') unlockSite();
     });
 
-    function checkPassword() {
-      const val = document.getElementById('password-input').value.trim();
-      if (val === '16/8/2024' || val === '16/08/2024') {
+    // باسورد مرن: يقبل أي نص فيه أرقام 16 و 8 و 24 (أو 2024) بأي فاصل
+    function isValidDatePassword(input) {
+      const nums = input.match(/\d+/g);
+      if (!nums || nums.length < 3) return false;
+      const day = parseInt(nums[0], 10);
+      const month = parseInt(nums[1], 10);
+      const year = parseInt(nums[2], 10);
+      return day === 16 && month === 8 && (year === 24 || year === 2024);
+    }
+
+    function unlockSite() {
+      const val = document.getElementById('pass-input').value.trim();
+      if (isValidDatePassword(val)) {
         const lockScreen = document.getElementById('lock-screen');
+        const mainContent = document.getElementById('main-content');
+        const musicBar = document.getElementById('music-bar');
+
         lockScreen.classList.add('unlocked');
         setTimeout(() => { lockScreen.style.display = 'none'; }, 800);
 
-        startIntroStage();
+        mainContent.style.display = 'block';
+        musicBar.style.display = 'flex';
+
+        // تشغيل انترو Ömrim وتحريك الولد والبنت والشوكولاتة والوردة
+        introPlaying = true;
+        introAudio.play().catch(() => { startPlaylist(); });
+        runCoupleAnimation();
+
+        introAudio.onended = function() {
+          introPlaying = false;
+          startPlaylist();
+        };
       } else {
-        document.getElementById('error-msg').textContent = 'التاريخ غلط يا قرقوشه.. جربي تاني (16/8/2024) ❤️';
+        document.getElementById('err-msg').textContent = 'اكتبي تاريخنا يا قرقوشه (16/8/2024) ❤️';
       }
     }
 
-    function startIntroStage() {
-      isIntroActive = true;
-      const introStage = document.getElementById('intro-stage');
-      const scene = document.getElementById('romance-scene');
-      introStage.style.display = 'flex';
+    function runCoupleAnimation() {
+      const stage = document.getElementById('couple-stage');
+      const cap = document.getElementById('stage-caption');
 
-      // انفجار قلوب وتيجان وورود
-      burstHearts(28);
-
-      // تشغيل صوت الانترو (Ömrim)
-      introAudio.play().catch(() => {});
-
-      // تسلسل حركة الشاب والفتاة والشوكولاتة والوردة
-      introTimers.push(setTimeout(() => {
-        scene.classList.add('meet'); // الشاب والفتاة يقربوا من بعض
-      }, 300));
-
-      introTimers.push(setTimeout(() => {
-        scene.classList.add('present'); // يطلع الشوكولاتة والوردة من ورا ضهره
-        burstHearts(20);
-      }, 2100));
-
-      introTimers.push(setTimeout(() => {
-        scene.classList.add('open-choco'); // علبة الشوكولاتة تتفتح مرة واحدة ويقدمهالها
-        burstHearts(25);
-      }, 3100));
-
-      // لما صوت الانترو يخلص يدخل تلقائياً على الموقع الرئيسي
-      introAudio.onended = function() {
-        finishIntroStage();
-      };
-
-      // أمان إضافي لو الصوت اتأخر أو ما اشتغلش يقفل المشهد بعد 8.5 ثواني
-      introTimers.push(setTimeout(() => {
-        if (isIntroActive) finishIntroStage();
-      }, 8500));
-    }
-
-    function finishIntroStage() {
-      if (!isIntroActive) return;
-      isIntroActive = false;
-      introTimers.forEach(t => clearTimeout(t));
-      introAudio.pause();
-
-      const introStage = document.getElementById('intro-stage');
-      const mainContent = document.getElementById('main-content');
-      const musicBar = document.getElementById('music-bar');
-
-      introStage.classList.add('fade-out');
+      // 1. الولد والبنت يدخلوا ويقربوا من بعض
       setTimeout(() => {
-        introStage.style.display = 'none';
-      }, 950);
+        stage.classList.add('step-meet');
+      }, 250);
 
-      mainContent.style.display = 'block';
-      musicBar.style.display = 'flex';
-      burstHearts(18);
+      // 2. أول ما يتقال Ömrim يطلع الولد شوكولاتة حقيقية ويحطها في إيديها
+      setTimeout(() => {
+        stage.classList.add('step-choco');
+        cap.textContent = 'أحلى شوكولاتة لـ Ömrim 🍫❤️';
+      }, 1800);
 
-      // تشغيل الأغاني بالترتيب الانسيابي
-      loadAndPlayTrack(0);
+      // 3. وبعدها يديها الوردة الحمراء في إيديها
+      setTimeout(() => {
+        stage.classList.add('step-rose');
+        cap.textContent = 'ووردة لملكة قلبي 🌹👑';
+      }, 2900);
     }
 
-    function loadAndPlayTrack(index) {
-      currentTrackIndex = (index + playlist.length) % playlist.length;
-      const track = playlist[currentTrackIndex];
-      bgAudio.src = track.file;
-      document.getElementById('track-title').textContent = track.title;
-      document.getElementById('status-text').textContent = 'شغال دلوقتي: ' + track.title;
+    function startPlaylist() {
+      introPlaying = false;
+      playTrack(0);
+    }
+
+    function playTrack(idx) {
+      trackIdx = (idx + playlist.length) % playlist.length;
+      const item = playlist[trackIdx];
+      bgAudio.src = item.file;
+      document.getElementById('track-title').textContent = item.title;
       bgAudio.play().then(() => {
-        document.getElementById('play-pause-btn').textContent = '⏸';
+        document.getElementById('play-btn').textContent = '⏸';
       }).catch(() => {});
     }
 
-    bgAudio.onended = function() {
-      loadAndPlayTrack(currentTrackIndex + 1);
-    };
+    bgAudio.onended = () => playTrack(trackIdx + 1);
 
-    function togglePlayPause() {
-      if (bgAudio.paused) {
-        bgAudio.play();
-        document.getElementById('play-pause-btn').textContent = '⏸';
+    function togglePlay() {
+      const active = introPlaying ? introAudio : bgAudio;
+      if (active.paused) {
+        active.play();
+        document.getElementById('play-btn').textContent = '⏸';
       } else {
-        bgAudio.pause();
-        document.getElementById('play-pause-btn').textContent = '▶';
+        active.pause();
+        document.getElementById('play-btn').textContent = '▶';
       }
     }
 
     function nextTrack() {
-      loadAndPlayTrack(currentTrackIndex + 1);
+      if (introPlaying) {
+        introAudio.pause();
+        startPlaylist();
+      } else {
+        playTrack(trackIdx + 1);
+      }
     }
 
     function prevTrack() {
-      loadAndPlayTrack(currentTrackIndex - 1);
-    }
-
-    function pauseBgMusic() {
-      if (!bgAudio.paused) {
-        wasPlayingBeforeVideo = true;
-        bgAudio.pause();
-        document.getElementById('play-pause-btn').textContent = '▶';
+      if (introPlaying) {
+        introAudio.currentTime = 0;
+      } else {
+        playTrack(trackIdx - 1);
       }
     }
 
-    function resumeBgMusic() {
-      if (wasPlayingBeforeVideo) {
-        wasPlayingBeforeVideo = false;
-        bgAudio.play();
-        document.getElementById('play-pause-btn').textContent = '⏸';
+    function pauseBg() {
+      const active = introPlaying ? introAudio : bgAudio;
+      if (!active.paused) {
+        wasPlaying = true;
+        active.pause();
+        document.getElementById('play-btn').textContent = '▶';
       }
     }
 
-    // معرض الـ 19 صورة
+    function resumeBg() {
+      if (wasPlaying) {
+        wasPlaying = false;
+        const active = introPlaying ? introAudio : bgAudio;
+        active.play();
+        document.getElementById('play-btn').textContent = '⏸';
+      }
+    }
+
+    // بناء ألبوم الـ 19 صورة مرتبة
     const captions = [
       "أجمل بداية لينا ❤️", "ضحكتك بالدنيا 👑", "قرقوشة قلبي 💖", "نظرة عيونك سحر ✨",
       "أحلى خروجة سوا 🌹", "معاكي بحس بالأمان 💫", "ملكة على عرش قلبي 👑", "ذكرياتنا الحلوة 📸",
@@ -1632,22 +1117,19 @@
       "ربنا يديمك ليا نعمة 🤲❤️", "عشقي الأبدي 👑", "بحبك لآخر العمر 💍💖"
     ];
 
-    const galleryGrid = document.getElementById('gallery-grid');
+    const grid = document.getElementById('gallery-grid');
     for (let i = 1; i <= 19; i++) {
-      const card = document.createElement('div');
-      card.className = 'photo-card';
+      const div = document.createElement('div');
+      div.className = 'photo-card';
       const cap = captions[i - 1] || `ذكرى #${i} ❤️`;
-      card.innerHTML = `
-        <img src="p${i}.jpg" alt="ذكرى ${i}" loading="lazy">
-        <div class="photo-caption">${cap}</div>
-      `;
-      card.onclick = () => openLightbox(`p${i}.jpg`, cap);
-      galleryGrid.appendChild(card);
+      div.innerHTML = `<img src="p${i}.jpg" alt="ذكرى ${i}" loading="lazy"><div class="photo-cap">${cap}</div>`;
+      div.onclick = () => openLightbox(`p${i}.jpg`, cap);
+      grid.appendChild(div);
     }
 
-    function openLightbox(src, caption) {
+    function openLightbox(src, cap) {
       document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-cap').textContent = cap;
       document.getElementById('lightbox').classList.add('active');
     }
 
@@ -1655,67 +1137,46 @@
       document.getElementById('lightbox').classList.remove('active');
     }
 
-    // عداد الحب
-    const startDate = new Date('2024-08-16T00:00:00');
-    function updateCounter() {
-      const now = new Date();
-      const diff = Math.max(0, now - startDate);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('days').textContent = days;
-      document.getElementById('hours').textContent = hours;
-      document.getElementById('minutes').textContent = minutes;
-      document.getElementById('seconds').textContent = seconds;
+    // عداد الحب منذ 16/8/2024
+    const start = new Date('2024-08-16T00:00:00');
+    function updateTimer() {
+      const diff = Math.max(0, new Date() - start);
+      document.getElementById('days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('hours').textContent = Math.floor((diff / 3600000) % 24);
+      document.getElementById('minutes').textContent = Math.floor((diff / 60000) % 60);
+      document.getElementById('seconds').textContent = Math.floor((diff / 1000) % 60);
     }
-    setInterval(updateCounter, 1000);
-    updateCounter();
+    setInterval(updateTimer, 1000);
+    updateTimer();
 
-    // أسباب الحب التفاعلية
+    // أسباب الحب البسيطة
     const reasons = [
       "عشان ضحكتك بتنسيني أي هم أو تعب في الدنيا ❤️ 👑",
       "عشان حنيتك وخوفك عليا مفيش زيهم في الكون كله 💖",
-      "عشان إنتي 'قرقوشه' قلبي اللي ملهاش بديل ولا شبيه ✨",
-      "عشان وجودك جنبي بيخليني أحس إني أقدر أحقق أي حاجة في الدنيا 💪❤️",
-      "عشان عيونك لما بتلمع بتبقى أجمل من نجوم السما 🌟",
-      "عشان صوتك لوحده راحة نفسية وأمان لقلبي 🎶💕",
-      "عشان كل يوم بيعدي وإنتي معايا بحبك أكتر من اليوم اللي قبله 💍"
+      "عشان إنتي 'قرقوشه' قلبي اللي ملهاش بديل ✨",
+      "عشان وجودك جنبي هو أماني وسندي في الدنيا 💪❤️",
+      "عشان صوتك لوحده راحة نفسية لقلبي 🎶💕"
     ];
-    let reasonIdx = 0;
+    let rIdx = 0;
     function nextReason() {
-      reasonIdx = (reasonIdx + 1) % reasons.length;
-      document.getElementById('reason-text').textContent = reasons[reasonIdx];
-      burstHearts(16);
+      rIdx = (rIdx + 1) % reasons.length;
+      document.getElementById('reason-text').textContent = reasons[rIdx];
     }
 
-    function toggleBucket(el) {
-      el.classList.toggle('done');
-      if (el.classList.contains('done')) burstHearts(14);
-    }
-
-    // القلوب والورود والتيجان المتطايرة بكثافة
-    const symbols = ['❤️', '💖', '👑', '🌹', '💕', '✨', '🍫', '💓'];
-    function createParticle() {
-      const container = document.getElementById('particles-container');
-      const el = document.createElement('div');
-      el.className = 'floating-item';
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (Math.random() * 18 + 16) + 'px';
-      const duration = Math.random() * 4 + 4.5;
-      el.style.animationDuration = duration + 's';
-      container.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
-    }
-    setInterval(createParticle, 320);
-
-    function burstHearts(count = 16) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(createParticle, i * 60);
-      }
-    }
+    // قلوب هادية في الخلفية
+    const heartIcons = ['❤️', '💖', '👑', '💕'];
+    setInterval(() => {
+      const bg = document.getElementById('hearts-bg');
+      const h = document.createElement('div');
+      h.className = 'bg-heart';
+      h.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (Math.random() * 12 + 13) + 'px';
+      const dur = Math.random() * 5 + 6;
+      h.style.animationDuration = dur + 's';
+      bg.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000);
+    }, 750);
   </script>
 </body>
 </html>
