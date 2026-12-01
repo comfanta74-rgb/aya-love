@@ -14,7 +14,6 @@
       --pink-accent: #ff477e;
       --pink-soft: #ff85a1;
       --gold-accent: #ffd166;
-      --gold-dark: #b8860b;
       --text-white: #fff5f8;
       --text-muted: #d8bfd8;
       --border-subtle: rgba(255, 133, 161, 0.25);
@@ -44,22 +43,22 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 9500;
       overflow: hidden;
     }
 
     .bg-heart {
       position: absolute;
-      top: -30px;
+      top: -35px;
       animation: softFall linear forwards;
-      opacity: 0.6;
+      filter: drop-shadow(0 0 6px rgba(255, 71, 126, 0.5));
     }
 
     @keyframes softFall {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.55; }
-      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
     }
 
     /* 1. شاشة القفل */
@@ -96,12 +95,6 @@
     .lock-icon {
       font-size: 3rem;
       margin-bottom: 10px;
-      animation: pulseHeart 1.8s infinite ease-in-out;
-    }
-
-    @keyframes pulseHeart {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.14); }
     }
 
     .lock-title {
@@ -167,44 +160,41 @@
       min-height: 20px;
     }
 
-    /* 2. صفحة افتتاح Ömrim المستقلة (لا تنتهي إلا بانتهاء الصوت والمشهد) */
+    /* 2. صفحة افتتاح Ömrim المستقلة (ثابتة وهادية وتنتهي مع انتهاء الصوت) */
     #omrim-intro-page {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #321047 0%, #150720 60%, #08030c 100%);
+      background: radial-gradient(circle at center, #35104c 0%, #150720 60%, #08030c 100%);
       z-index: 8888;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 40px 18px 30px;
+      padding: 40px 18px 28px;
       overflow: hidden;
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      transition: opacity 0.8s ease;
     }
 
     #omrim-intro-page.fade-out {
       opacity: 0;
-      transform: scale(1.05);
       pointer-events: none;
     }
 
+    /* كلمة Ömrim ثابتة بفخامة وتوهج ذهبي راقي بدون طلوع ونزول */
     .omrim-header-box {
       text-align: center;
-      margin-top: 10px;
-      animation: floatTitle 2.5s ease-in-out infinite;
-    }
-
-    @keyframes floatTitle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      margin-top: 12px;
+      z-index: 20;
     }
 
     .omrim-word-main {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      font-size: clamp(2.8rem, 7.5vw, 4.8rem);
       font-weight: 900;
       color: var(--gold-accent);
-      text-shadow: 0 0 25px rgba(255, 209, 102, 0.55), 0 0 45px rgba(255, 71, 126, 0.4);
+      text-shadow:
+        0 0 18px rgba(255, 209, 102, 0.65),
+        0 0 36px rgba(255, 71, 126, 0.45);
       letter-spacing: 3px;
       display: inline-flex;
       align-items: center;
@@ -212,18 +202,18 @@
     }
 
     .omrim-sub-note {
-      color: var(--pink-soft);
+      color: #ffe3ec;
       font-size: 1.15rem;
       font-weight: 700;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    /* مسرح الولد والبنت الواقعيين والشوكولاتة والوردة */
+    /* مسرح الولد والبنت: يدخل -> يركع -> يديها الهدايا -> يرجع يقف تاني */
     .couple-stage {
       position: relative;
       width: 100%;
       max-width: 680px;
-      height: 340px;
+      height: 350px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -238,95 +228,140 @@
       border-radius: 50%;
     }
 
-    /* الولد يطلع من الشمال */
+    /* الولد يدخل من الشمال */
     .boy-char {
       position: absolute;
       left: -220px;
       bottom: 12px;
-      width: 185px;
-      height: 295px;
-      transition: left 1.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 5;
+      width: 205px;
+      height: 310px;
+      transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
     }
 
     .couple-stage.step-meet .boy-char {
-      left: calc(50% - 175px);
+      left: calc(50% - 190px);
     }
 
-    /* البنت تطلع من اليمين */
-    .girl-char {
-      position: absolute;
-      right: -220px;
-      bottom: 12px;
-      width: 185px;
-      height: 295px;
-      transition: right 1.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 5;
+    /* حالات الولد: واقف -> راكع -> يرجع واقف تاني */
+    .boy-standing {
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    .boy-kneeling {
+      opacity: 0;
+      transition: opacity 0.45s ease;
     }
 
-    .couple-stage.step-meet .girl-char {
-      right: calc(50% - 175px);
+    .couple-stage.step-kneel .boy-standing {
+      opacity: 0;
+    }
+    .couple-stage.step-kneel .boy-kneeling {
+      opacity: 1;
     }
 
-    /* ذراع الولد اللي بتتمد بالهدية */
-    .boy-gift-arm {
-      transform-origin: 95px 132px;
-      transform: rotate(-42deg);
-      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* لما يرجع يقف تاني بعد تقديم الهدايا */
+    .couple-stage.step-stand-again .boy-standing {
+      opacity: 1;
     }
-
-    .couple-stage.step-choco .boy-gift-arm {
-      transform: rotate(10deg);
+    .couple-stage.step-stand-again .boy-kneeling {
+      opacity: 0;
     }
 
     /* الشوكولاتة الحقيقية */
     .real-chocolate {
       position: absolute;
-      left: calc(50% - 36px);
-      bottom: 138px;
-      width: 74px;
-      height: 48px;
+      left: calc(50% - 42px);
+      bottom: 128px;
+      width: 72px;
+      height: 46px;
       opacity: 0;
-      transform: scale(0.3) translateX(-40px);
-      transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 15;
+      transform: scale(0.3) translateX(-35px);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 16;
       filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
     }
 
     .couple-stage.step-choco .real-chocolate {
       opacity: 1;
-      transform: scale(1) translateX(26px);
+      transform: scale(1) translateX(35px) translateY(-12px);
     }
 
     /* الوردة الحمراء */
     .real-rose {
       position: absolute;
-      left: calc(50% - 22px);
-      bottom: 176px;
+      left: calc(50% - 28px);
+      bottom: 162px;
       width: 52px;
       height: 64px;
       opacity: 0;
-      transform: scale(0.3) translateX(-40px) rotate(-25deg);
-      transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 16;
+      transform: scale(0.3) translateX(-35px) rotate(-25deg);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 17;
       filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
     }
 
     .couple-stage.step-rose .real-rose {
       opacity: 1;
-      transform: scale(1.05) translateX(30px) rotate(14deg);
+      transform: scale(1.05) translateX(38px) translateY(-10px) rotate(14deg);
+    }
+
+    /* البنت تدخل من اليمين */
+    .girl-char {
+      position: absolute;
+      right: -220px;
+      bottom: 12px;
+      width: 195px;
+      height: 310px;
+      transition: right 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .couple-stage.step-meet .girl-char {
+      right: calc(50% - 185px);
+    }
+
+    /* خدود البنت ودموع الفرح */
+    .girl-blush {
+      opacity: 0.35;
+      transition: opacity 0.8s ease;
+    }
+    .couple-stage.step-cry .girl-blush {
+      opacity: 0.92;
+    }
+
+    .girl-tears {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .couple-stage.step-cry .girl-tears {
+      opacity: 1;
+    }
+
+    .tear-drop {
+      animation: tearFall 1.6s infinite ease-in;
+    }
+    .tear-drop.t2 {
+      animation-delay: 0.55s;
+    }
+
+    @keyframes tearFall {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.95; }
+      75% { opacity: 0.9; }
+      100% { transform: translateY(24px) scale(1.1); opacity: 0; }
     }
 
     .intro-footer-status {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 209, 102, 0.4);
       padding: 8px 22px;
       border-radius: 30px;
       font-size: 0.92rem;
       color: var(--gold-accent);
+      z-index: 20;
     }
 
     .eq-bars {
@@ -435,15 +470,13 @@
       font-size: 0.96rem;
     }
 
-    /* عداد الوقت المطور الحيوي (غير بارد ومتوهج) */
+    /* عداد الوقت المتوهج والحيوي */
     .counter-wrapper {
       background: linear-gradient(145deg, rgba(45, 16, 64, 0.85), rgba(22, 8, 34, 0.92));
       border: 2px solid rgba(255, 209, 102, 0.45);
       border-radius: 28px;
       padding: 28px 22px;
       box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 71, 126, 0.2);
-      position: relative;
-      overflow: hidden;
     }
 
     .counter-grid {
@@ -489,7 +522,7 @@
       font-weight: 700;
     }
 
-    /* ألبوم الصور (ثابت بدون أي حركة أو توهج عند مرور الماوس) */
+    /* ألبوم الصور (ثابت تماماً بدون أي حركة عند مرور الماوس) */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -566,7 +599,7 @@
       cursor: pointer;
     }
 
-    /* الفيديوهات ببرواز ذهبي فخم ومقاس مضبوط */
+    /* الفيديوهات ببرواز ذهبي فخم ومقاس مظبوط */
     .videos-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -848,7 +881,7 @@
     </div>
   </div>
 
-  <!-- 2. صفحة افتتاح Ömrim المستقلة (لا تنتهي إلا بانتهاء الصوت والمشهد بالكامل) -->
+  <!-- 2. صفحة افتتاح Ömrim المستقلة -->
   <div id="omrim-intro-page">
     <div class="omrim-header-box">
       <div class="omrim-word-main">
@@ -861,48 +894,60 @@
     <div class="couple-stage" id="couple-stage">
       <div class="stage-floor"></div>
 
-      <!-- الشاب بتفاصيل وجه كاملة (شعر متسرح، حواجب، عينين بلمعة، مناخير، ابتسامة، وقميص وبنطلون شيك) -->
-      <svg class="boy-char" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
-        <!-- أرجل وبنطلون -->
-        <rect x="74" y="205" width="20" height="88" rx="9" fill="#1e293b"/>
-        <rect x="104" y="205" width="20" height="88" rx="9" fill="#1e293b"/>
-        <!-- حذاء أبيض أنيق -->
-        <path d="M72 288 Q86 284 102 290 L102 302 L72 302 Z" fill="#ffffff"/>
-        <path d="M102 288 Q116 284 132 290 L132 302 L102 302 Z" fill="#ffffff"/>
-        <!-- قميص كحلي وياقة بيضاء -->
-        <rect x="66" y="112" width="66" height="98" rx="22" fill="#1d4ed8"/>
-        <polygon points="88,112 99,130 110,112" fill="#ffffff"/>
-        <!-- رقبة -->
-        <rect x="88" y="90" width="22" height="26" rx="10" fill="#f3c697"/>
-        <!-- أذن -->
-        <circle cx="67" cy="64" r="6" fill="#eab680"/>
-        <!-- الرأس والوجه -->
-        <ellipse cx="99" cy="62" rx="31" ry="34" fill="#f3c697"/>
-        <!-- شعر متسرح بعناية (بدون دقن ولا نضارة) -->
-        <path d="M68 56 C66 22, 132 20, 130 56 C126 38, 112 34, 98 36 C82 38, 72 42, 68 56 Z" fill="#18181b"/>
-        <path d="M74 36 Q98 18 124 34 Q108 26 88 28 Z" fill="#27272a"/>
-        <!-- حواجب -->
-        <path d="M84 48 Q91 45 97 48" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M106 48 Q113 45 119 48" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <!-- عينين واضحتين بلمعة -->
-        <ellipse cx="91" cy="56" rx="4.5" ry="5" fill="#ffffff"/>
-        <circle cx="92" cy="56" r="3" fill="#18181b"/>
-        <circle cx="93" cy="54.8" r="1" fill="#ffffff"/>
-        <ellipse cx="112" cy="56" rx="4.5" ry="5" fill="#ffffff"/>
-        <circle cx="113" cy="56" r="3" fill="#18181b"/>
-        <circle cx="114" cy="54.8" r="1" fill="#ffffff"/>
-        <!-- مناخير -->
-        <path d="M103 58 L106 67 L101 68" stroke="#d99b66" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- ابتسامة دافئة -->
-        <path d="M93 76 Q103 84 113 75" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <!-- الذراع اللي بتطلع بالشوكولاتة والوردة -->
-        <g class="boy-gift-arm">
-          <rect x="88" y="126" width="64" height="17" rx="8.5" fill="#1d4ed8"/>
-          <circle cx="152" cy="134.5" r="8.5" fill="#f3c697"/>
+      <!-- الشاب: يدخل واقف -> يركع -> يرجع يقف تاني -->
+      <svg class="boy-char" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg">
+        <!-- حالة الوقوف (البداية والنهاية) -->
+        <g class="boy-standing">
+          <rect x="74" y="210" width="20" height="92" rx="9" fill="#1e293b"/>
+          <rect x="104" y="210" width="20" height="92" rx="9" fill="#1e293b"/>
+          <path d="M72 296 Q86 292 102 298 L102 310 L72 310 Z" fill="#ffffff"/>
+          <path d="M102 296 Q116 292 132 298 L132 310 L102 310 Z" fill="#ffffff"/>
+          <rect x="66" y="116" width="66" height="100" rx="22" fill="#1d4ed8"/>
+          <polygon points="88,116 99,134 110,116" fill="#ffffff"/>
+          <rect x="88" y="94" width="22" height="26" rx="10" fill="#f3c697"/>
+          <ellipse cx="99" cy="66" rx="31" ry="34" fill="#f3c697"/>
+          <!-- شعر متسرح (بدون دقن ولا نضارة) -->
+          <path d="M68 60 C66 26, 132 24, 130 60 C126 42, 112 38, 98 40 C82 42, 72 46, 68 60 Z" fill="#18181b"/>
+          <path d="M84 52 Q91 49 97 52" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M106 52 Q113 49 119 52" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="91" cy="60" rx="4.5" ry="5" fill="#ffffff"/>
+          <circle cx="92" cy="60" r="3" fill="#18181b"/>
+          <circle cx="93" cy="58.8" r="1" fill="#ffffff"/>
+          <ellipse cx="112" cy="60" rx="4.5" ry="5" fill="#ffffff"/>
+          <circle cx="113" cy="60" r="3" fill="#18181b"/>
+          <circle cx="114" cy="58.8" r="1" fill="#ffffff"/>
+          <path d="M103 62 L106 71 L101 72" stroke="#d99b66" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M93 80 Q103 88 113 79" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="88" y="130" width="18" height="58" rx="9" fill="#1d4ed8"/>
+        </g>
+
+        <!-- حالة الركوع على الأرض -->
+        <g class="boy-kneeling">
+          <path d="M74 248 L48 298 L92 298 L96 254 Z" fill="#1e293b"/>
+          <path d="M36 294 Q46 290 56 296 L56 308 L36 308 Z" fill="#ffffff"/>
+          <path d="M96 248 L136 248 L136 298 L116 298 L116 266 L94 266 Z" fill="#0f172a"/>
+          <path d="M114 296 Q128 292 144 298 L144 310 L114 310 Z" fill="#ffffff"/>
+          <rect x="74" y="164" width="64" height="90" rx="20" fill="#1d4ed8"/>
+          <polygon points="96,164 106,182 116,164" fill="#ffffff"/>
+          <rect x="95" y="142" width="22" height="26" rx="10" fill="#f3c697"/>
+          <ellipse cx="106" cy="114" rx="31" ry="34" fill="#f3c697"/>
+          <path d="M75 108 C73 74, 139 72, 137 108 C133 90, 119 86, 105 88 C89 90, 79 94, 75 108 Z" fill="#18181b"/>
+          <path d="M91 100 Q98 97 104 100" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M113 100 Q120 97 126 100" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="98" cy="108" rx="4.5" ry="5" fill="#ffffff"/>
+          <circle cx="99" cy="108" r="3" fill="#18181b"/>
+          <circle cx="100" cy="106.8" r="1" fill="#ffffff"/>
+          <ellipse cx="119" cy="108" rx="4.5" ry="5" fill="#ffffff"/>
+          <circle cx="120" cy="108" r="3" fill="#18181b"/>
+          <circle cx="121" cy="106.8" r="1" fill="#ffffff"/>
+          <path d="M110 110 L113 119 L108 120" stroke="#d99b66" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M100 128 Q110 136 120 127" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="96" y="178" width="66" height="17" rx="8.5" fill="#1d4ed8"/>
+          <circle cx="162" cy="186.5" r="8.5" fill="#f3c697"/>
         </g>
       </svg>
 
-      <!-- شوكولاتة حقيقية بمربعاتها وغلافها الذهبي -->
+      <!-- شوكولاتة حقيقية تتحط في إيديها أولاً -->
       <svg class="real-chocolate" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
         <path d="M8 22 L42 14 L46 68 L10 62 Z" fill="#d90429" stroke="#ffd166" stroke-width="2"/>
         <path d="M36 15 L52 12 L54 68 L38 67 Z" fill="#ffd166"/>
@@ -915,7 +960,7 @@
         <rect x="92" y="42" width="14" height="18" rx="3" fill="#6b311b" stroke="#8c4529" stroke-width="1.5"/>
       </svg>
 
-      <!-- وردة حمراء حقيقية -->
+      <!-- وردة حمراء حقيقية تتحط في إيديها ثانياً -->
       <svg class="real-rose" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
         <path d="M40 42 Q38 70 42 95" stroke="#2d6a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
         <path d="M40 66 Q24 58 20 68 Q30 74 40 68 Z" fill="#40916c"/>
@@ -925,52 +970,42 @@
         <path d="M30 26 C30 16, 50 16, 50 26 C50 36, 30 36, 30 26 Z" fill="#e85d04" opacity="0.35"/>
       </svg>
 
-      <!-- الفتاة بتفاصيل كاملة (شعر طويل منسدل، عينين برموش ولمعة، مناخير، خدود وردية، وفستان سهرة أنيق بحزام ذهبي وتاج) -->
-      <svg class="girl-char" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
-        <!-- شعر طويل ناعم منسدل خلف الكتفين -->
-        <path d="M62 56 C52 125, 58 175, 70 190 L132 190 C144 175, 148 125, 138 56 Z" fill="#23120b"/>
-        <!-- أرجل -->
-        <rect x="82" y="232" width="14" height="60" rx="7" fill="#f5cba7"/>
-        <rect x="104" y="232" width="14" height="60" rx="7" fill="#f5cba7"/>
-        <!-- حذاء أنيق -->
-        <path d="M72 288 Q86 284 98 290 L98 302 L72 302 Z" fill="#ff477e"/>
-        <path d="M94 288 Q108 284 120 290 L120 302 L94 302 Z" fill="#ff477e"/>
-        <!-- فستان سهرة أنيق بقصة خصر وتنورة واسعة وحزام ذهبي -->
-        <path d="M76 112 L124 112 L118 152 L82 152 Z" fill="#ff3e7f"/>
-        <path d="M82 152 L118 152 L144 238 L56 238 Z" fill="#ff477e"/>
-        <!-- نقوش ناعمة على الفستان -->
-        <path d="M74 238 Q100 226 126 238" stroke="#ffd166" stroke-width="3" fill="none"/>
-        <!-- حزام ذهبي على الخصر -->
-        <rect x="81" y="149" width="38" height="7" rx="3.5" fill="#ffd166"/>
-        <!-- رقبة -->
-        <rect x="91" y="90" width="18" height="24" rx="9" fill="#f5cba7"/>
-        <!-- الرأس والوجه -->
-        <ellipse cx="100" cy="62" rx="29" ry="32" fill="#f5cba7"/>
-        <!-- غرة شعر ناعمة -->
-        <path d="M70 58 C72 28, 128 28, 130 58 C120 38, 95 36, 70 58 Z" fill="#23120b"/>
-        <!-- تاج ملكي فوق رأسها -->
-        <text x="85" y="28" font-size="24">👑</text>
-        <!-- حواجب رفيعة -->
-        <path d="M81 48 Q87 45 93 48" stroke="#23120b" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M103 48 Q109 45 115 48" stroke="#23120b" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- عينين برموش ولمعة -->
-        <ellipse cx="87" cy="56" rx="4.8" ry="5.2" fill="#ffffff"/>
-        <circle cx="86" cy="56" r="3.2" fill="#18181b"/>
-        <circle cx="85" cy="54.8" r="1.1" fill="#ffffff"/>
-        <path d="M81 53 L78 50" stroke="#18181b" stroke-width="1.5" stroke-linecap="round"/>
-        <ellipse cx="109" cy="56" rx="4.8" ry="5.2" fill="#ffffff"/>
-        <circle cx="108" cy="56" r="3.2" fill="#18181b"/>
-        <circle cx="107" cy="54.8" r="1.1" fill="#ffffff"/>
-        <path d="M115 53 L118 50" stroke="#18181b" stroke-width="1.5" stroke-linecap="round"/>
-        <!-- خدود وردية ناعمة -->
-        <ellipse cx="81" cy="65" rx="5" ry="2.8" fill="#ff85a1" opacity="0.55"/>
-        <ellipse cx="115" cy="65" rx="5" ry="2.8" fill="#ff85a1" opacity="0.55"/>
-        <!-- مناخير -->
-        <path d="M97 58 L94 66 L99 67" stroke="#d99b66" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- ابتسامة رقيقة -->
-        <path d="M90 75 Q98 83 106 75" stroke="#be123c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-        <!-- ذراع البنت ممدودة تستلم الشوكولاتة والوردة -->
-        <rect x="44" y="130" width="46" height="15" rx="7.5" fill="#f5cba7" transform="rotate(-10 85 134)"/>
+      <!-- الفتاة (شعر طويل منسدل، فستان أنيق، تاج، خدود بتحمر ودموع فرح) -->
+      <svg class="girl-char" viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg">
+        <path d="M62 60 C52 130, 58 180, 70 195 L132 195 C144 180, 148 130, 138 60 Z" fill="#23120b"/>
+        <rect x="82" y="238" width="14" height="62" rx="7" fill="#f5cba7"/>
+        <rect x="104" y="238" width="14" height="62" rx="7" fill="#f5cba7"/>
+        <path d="M72 296 Q86 292 98 298 L98 310 L72 310 Z" fill="#ff477e"/>
+        <path d="M94 296 Q108 292 120 298 L120 310 L94 310 Z" fill="#ff477e"/>
+        <path d="M76 116 L124 116 L118 156 L82 156 Z" fill="#ff3e7f"/>
+        <path d="M82 156 L118 156 L144 244 L56 244 Z" fill="#ff477e"/>
+        <path d="M74 244 Q100 232 126 244" stroke="#ffd166" stroke-width="3" fill="none"/>
+        <rect x="81" y="153" width="38" height="7" rx="3.5" fill="#ffd166"/>
+        <rect x="91" y="94" width="18" height="24" rx="9" fill="#f5cba7"/>
+        <ellipse cx="100" cy="66" rx="29" ry="32" fill="#f5cba7"/>
+        <path d="M70 62 C72 32, 128 32, 130 62 C120 42, 95 40, 70 62 Z" fill="#23120b"/>
+        <text x="85" y="31" font-size="24">👑</text>
+        <path d="M81 52 Q87 49 93 52" stroke="#23120b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M103 52 Q109 49 115 52" stroke="#23120b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="87" cy="60" rx="4.8" ry="5.2" fill="#ffffff"/>
+        <circle cx="86" cy="60" r="3.2" fill="#18181b"/>
+        <circle cx="85" cy="58.8" r="1.1" fill="#ffffff"/>
+        <path d="M81 57 L78 54" stroke="#18181b" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="109" cy="60" rx="4.8" ry="5.2" fill="#ffffff"/>
+        <circle cx="108" cy="60" r="3.2" fill="#18181b"/>
+        <circle cx="107" cy="58.8" r="1.1" fill="#ffffff"/>
+        <path d="M115 57 L118 54" stroke="#18181b" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="girl-blush">
+          <ellipse cx="80" cy="70" rx="6.5" ry="3.8" fill="#ff2a6d"/>
+          <ellipse cx="116" cy="70" rx="6.5" ry="3.8" fill="#ff2a6d"/>
+        </g>
+        <g class="girl-tears">
+          <path class="tear-drop" d="M84 66 Q80 73 84 77 Q88 73 84 66 Z" fill="#72efdd"/>
+          <path class="tear-drop t2" d="M112 66 Q108 73 112 77 Q116 73 112 66 Z" fill="#72efdd"/>
+        </g>
+        <path d="M97 62 L94 70 L99 71" stroke="#d99b66" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M91 79 Q98 86 105 79" stroke="#be123c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <rect x="44" y="136" width="46" height="15" rx="7.5" fill="#f5cba7" transform="rotate(-12 85 140)"/>
       </svg>
     </div>
 
@@ -984,7 +1019,6 @@
   <div id="main-content">
     <div class="container">
 
-      <!-- البداية -->
       <header class="hero-section">
         <div class="omrim-pill">
           <span class="omrim-text">Ömrim</span>
@@ -1014,7 +1048,7 @@
         </div>
       </section>
 
-      <!-- ألبوم الـ 19 صورة (ثابت تماماً بدون أي حركة عند مرور الماوس) -->
+      <!-- ألبوم الـ 19 صورة (ثابت تماماً) -->
       <section class="section">
         <div class="sec-head">
           <h2>📸 ألبوم ذكرياتنا</h2>
@@ -1023,7 +1057,7 @@
         <div class="gallery-grid" id="gallery-grid"></div>
       </section>
 
-      <!-- الفيديوهات ببرواز ذهبي فخم ومقاس مظبوط -->
+      <!-- الفيديوهات ببرواز ذهبي فخم -->
       <section class="section">
         <div class="sec-head">
           <h2>🎬 أحلى لحظاتنا بالفيديو</h2>
@@ -1176,18 +1210,18 @@
   </div>
 
   <script>
-    // ترتيب الأغاني الهادئ والمتناسق (بعد انترو 3.mpeg)
+    // ترتيب الأغاني الأصلي من أول كود (من 11 لـ 1 بعد انترو 3.mpeg)
     const playlist = [
-      { file: '1.mpeg',  title: '🎵 أغنية حبنا #1 ❤️' },
-      { file: '2.mpeg',  title: '🎵 أغنية حبنا #2 💖' },
-      { file: '4.mpeg',  title: '🎵 أغنية حبنا #3 👑' },
-      { file: '5.mpeg',  title: '🎵 أغنية حبنا #4 ✨' },
-      { file: '6.mpeg',  title: '🎵 أغنية حبنا #5 🌹' },
-      { file: '7.mpeg',  title: '🎵 أغنية حبنا #6 💕' },
-      { file: '8.mpeg',  title: '🎵 أغنية حبنا #7 🌟' },
-      { file: '9.mpeg',  title: '🎵 أغنية حبنا #8 💞' },
-      { file: '10.mpeg', title: '🎵 أغنية حبنا #9 🌸' },
-      { file: '11.mpeg', title: '🎵 أغنية حبنا #10 💓' }
+      { file: '11.mpeg', title: '🎵 أغنية حبنا #1 ❤️' },
+      { file: '10.mpeg', title: '🎵 أغنية حبنا #2 💖' },
+      { file: '9.mpeg',  title: '🎵 أغنية حبنا #3 👑' },
+      { file: '8.mpeg',  title: '🎵 أغنية حبنا #4 ✨' },
+      { file: '7.mpeg',  title: '🎵 أغنية حبنا #5 🌹' },
+      { file: '6.mpeg',  title: '🎵 أغنية حبنا #6 💕' },
+      { file: '5.mpeg',  title: '🎵 أغنية حبنا #7 🌟' },
+      { file: '4.mpeg',  title: '🎵 أغنية حبنا #8 💞' },
+      { file: '2.mpeg',  title: '🎵 أغنية حبنا #9 🌸' },
+      { file: '1.mpeg',  title: '🎵 أغنية حبنا #10 💓' }
     ];
 
     let trackIdx = 0;
@@ -1200,7 +1234,6 @@
       if (e.key === 'Enter') unlockSite();
     });
 
-    // باسورد مرن: يقبل أي صيغة فيها 16 و 8 و 24 أو 2024
     function isValidDatePassword(input) {
       const nums = input.match(/\d+/g);
       if (!nums || nums.length < 3) return false;
@@ -1223,39 +1256,50 @@
       }
     }
 
-    // صفحة افتتاح Ömrim المستقلة: لا تنتهي إلا بانتهاء صوت الانترو والمشهد بالكامل
     function startOmrimIntroPage() {
       const introPage = document.getElementById('omrim-intro-page');
       const stage = document.getElementById('couple-stage');
       const cap = document.getElementById('intro-caption');
 
       introPage.style.display = 'flex';
+      burstRoseAndHearts(18);
 
-      // تشغيل صوت الانترو (Ömrim)
       introAudio.play().catch(() => {
-        // في حال تعذر تشغيل الصوت نهائياً ينتقل بعد اكتمال المشهد
-        setTimeout(enterMainSite, 5500);
+        setTimeout(enterMainSite, 6500);
       });
 
-      // تسلسل المشهد:
-      // 1. دخول الولد من الشمال والبنت من اليمين
+      // 1. الولد يدخل من الشمال والبنت من اليمين
       setTimeout(() => {
         stage.classList.add('step-meet');
       }, 300);
 
-      // 2. أول ما يتقال Ömrim يطلع الولد شوكولاتة حقيقية ويحطها في إيديها
+      // 2. الولد ينزل يركع على الأرض
+      setTimeout(() => {
+        stage.classList.add('step-kneel');
+        cap.textContent = 'بيركع لملكة قلبه Ömrim ❤️ 👑';
+      }, 1800);
+
+      // 3. يديها الشوكولاتة الحقيقية في إيديها
       setTimeout(() => {
         stage.classList.add('step-choco');
-        cap.textContent = 'أحلى شوكولاتة لـ Ömrim 🍫❤️';
-      }, 1900);
+        cap.textContent = 'أحلى شوكولاتة في إيديكي 🍫❤️';
+      }, 2600);
 
-      // 3. وبعدها يديها الوردة الحمراء في إيديها
+      // 4. يديها الوردة الحمراء -> تتكسف وتعيط دموع فرح + ورد وقلوب
       setTimeout(() => {
         stage.classList.add('step-rose');
-        cap.textContent = 'ووردة لملكة قلبي 🌹👑';
-      }, 3100);
+        stage.classList.add('step-cry');
+        cap.textContent = 'ووردة لملكة قلبي 🌹🥺💖';
+        burstRoseAndHearts(40);
+      }, 3500);
 
-      // الانتقال للموقع الرئيسي فقط عند انتهاء صوت الانترو بالكامل
+      // 5. الولد يرجع يقف تاني على رجله قدامها مبتسم
+      setTimeout(() => {
+        stage.classList.add('step-stand-again');
+        cap.textContent = 'بحبك يا آية (قرقوشه) ❤️ 👑';
+      }, 4800);
+
+      // الانتقال للموقع الرئيسي عند انتهاء صوت الانترو
       introAudio.onended = function() {
         enterMainSite();
       };
@@ -1269,7 +1313,7 @@
       introPage.classList.add('fade-out');
       setTimeout(() => {
         introPage.style.display = 'none';
-      }, 900);
+      }, 800);
 
       mainContent.style.display = 'block';
       musicBar.style.display = 'flex';
@@ -1322,7 +1366,7 @@
       }
     }
 
-    // بناء ألبوم الـ 19 صورة (ثابتة بدون أي حركة عند مرور الماوس)
+    // بناء ألبوم الـ 19 صورة
     const captions = [
       "أجمل بداية لينا ❤️", "ضحكتك بالدنيا 👑", "قرقوشة قلبي 💖", "نظرة عيونك سحر ✨",
       "أحلى خروجة سوا 🌹", "معاكي بحس بالأمان 💫", "ملكة على عرش قلبي 👑", "ذكرياتنا الحلوة 📸",
@@ -1363,7 +1407,7 @@
     setInterval(updateTimer, 1000);
     updateTimer();
 
-    // أسباب حبي ليكي (مجموعة كبيرة ومتنوعة)
+    // أسباب حبي ليكي
     const reasons = [
       "عشان ضحكتك بتنسيني أي هم أو تعب في الدنيا ❤️ 👑",
       "عشان حنيتك وخوفك عليا مفيش زيهم في الكون كله 💖",
@@ -1380,20 +1424,27 @@
       document.getElementById('reason-text').textContent = reasons[rIdx];
     }
 
-    // قلوب هادية في الخلفية
-    const heartIcons = ['❤️', '💖', '👑', '💕'];
-    setInterval(() => {
+    // تساقط الورد والقلوب
+    const heartIcons = ['❤️', '💖', '🌹', '👑', '💕', '🌸'];
+    function spawnParticle() {
       const bg = document.getElementById('hearts-bg');
       const h = document.createElement('div');
       h.className = 'bg-heart';
       h.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
       h.style.left = Math.random() * 100 + 'vw';
-      h.style.fontSize = (Math.random() * 12 + 13) + 'px';
-      const dur = Math.random() * 5 + 6;
+      h.style.fontSize = (Math.random() * 14 + 15) + 'px';
+      const dur = Math.random() * 4.5 + 5.5;
       h.style.animationDuration = dur + 's';
       bg.appendChild(h);
       setTimeout(() => h.remove(), dur * 1000);
-    }, 750);
+    }
+    setInterval(spawnParticle, 650);
+
+    function burstRoseAndHearts(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnParticle, i * 65);
+      }
+    }
   </script>
 </body>
 </html>
