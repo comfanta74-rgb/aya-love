@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عالم آية (قرقوشه) | Ömrim ❤️ 👑</title>
+  <title>Ömrim ❤️ 👑 | عالم آية (قرقوشه)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0d0612;
-      --bg-card: rgba(30, 14, 42, 0.68);
-      --pink-main: #ff3e7f;
+      --pink-deep: #d81b60;
+      --pink-bright: #ff3e7f;
       --pink-soft: #ff85ad;
-      --gold-main: #ffd166;
-      --gold-glow: rgba(255, 209, 102, 0.45);
-      --text-light: #fff5f8;
-      --text-muted: #d8bfd8;
-      --border-glass: rgba(255, 133, 173, 0.25);
+      --pink-pastel: #ffe4ee;
+      --gold-rich: #ffb703;
+      --text-dark: #4a0e2e;
+      --text-mid: #7a1c4b;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 62, 127, 0.35);
     }
 
     * {
@@ -32,48 +32,55 @@
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top, #260d36 0%, #12071a 45%, #07030a 100%);
-      color: var(--text-light);
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 35%, #ff758c 70%, #ff7eb3 100%);
+      background-size: 300% 300%;
+      animation: pinkGradientShift 12s ease infinite;
+      color: var(--text-dark);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* خلفية نجوم وقلوب وتيجان متساقطة */
+    @keyframes pinkGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* حاوية القلوب والورود والتيجان المتساقطة والمتطايرة */
     #particles-container {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 5;
       overflow: hidden;
     }
 
     .floating-item {
       position: absolute;
-      top: -40px;
-      animation: fall linear forwards;
-      opacity: 0.78;
-      filter: drop-shadow(0 0 6px rgba(255, 62, 127, 0.6));
+      animation: floatUpDown linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(216, 27, 96, 0.35));
     }
 
-    @keyframes fall {
-      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(108vh) rotate(360deg) scale(1.15); opacity: 0; }
+    @keyframes floatUpDown {
+      0% { transform: translateY(105vh) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      50% { transform: translateY(45vh) scale(1.15) rotate(180deg); }
+      85% { opacity: 0.95; }
+      100% { transform: translateY(-12vh) scale(0.9) rotate(360deg); opacity: 0; }
     }
 
-    /* شاشة القفل */
+    /* 1. شاشة القفل البينك المبهجة */
     #lock-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #2b0f3d 0%, #09040d 100%);
+      background: radial-gradient(circle at center, #ffd1e3 0%, #ff758c 65%, #e91e63 100%);
       z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     #lock-screen.unlocked {
@@ -83,11 +90,11 @@
     }
 
     .lock-box {
-      background: rgba(28, 12, 40, 0.84);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 209, 102, 0.38);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 62, 127, 0.25);
-      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      border: 2px solid #fff;
+      box-shadow: 0 20px 50px rgba(216, 27, 96, 0.35), 0 0 30px rgba(255, 255, 255, 0.6);
+      border-radius: 32px;
       padding: 40px 28px;
       max-width: 420px;
       width: 100%;
@@ -95,40 +102,41 @@
     }
 
     .lock-crown {
-      font-size: 3.2rem;
+      font-size: 3.5rem;
       margin-bottom: 10px;
-      animation: pulseCrown 2s infinite ease-in-out;
+      animation: heartbeat 1.4s infinite ease-in-out;
     }
 
-    @keyframes pulseCrown {
-      0%, 100% { transform: scale(1) rotate(-3deg); }
-      50% { transform: scale(1.12) rotate(3deg); }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      50% { transform: scale(1.05); }
+      75% { transform: scale(1.22); }
     }
 
     .lock-title {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 900;
-      background: linear-gradient(135deg, #fff, var(--gold-main), var(--pink-soft));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--pink-deep);
       margin-bottom: 8px;
     }
 
     .lock-sub {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      color: var(--text-mid);
+      font-size: 0.98rem;
+      font-weight: 600;
       margin-bottom: 24px;
     }
 
     .pass-input {
       width: 100%;
       padding: 14px 18px;
-      border-radius: 16px;
-      border: 1.5px solid var(--border-glass);
-      background: rgba(12, 5, 18, 0.85);
-      color: var(--gold-main);
-      font-size: 1.25rem;
-      font-weight: 700;
+      border-radius: 18px;
+      border: 2px solid var(--pink-soft);
+      background: #fff5f8;
+      color: var(--pink-deep);
+      font-size: 1.3rem;
+      font-weight: 900;
       text-align: center;
       letter-spacing: 2px;
       outline: none;
@@ -137,38 +145,273 @@
     }
 
     .pass-input:focus {
-      border-color: var(--gold-main);
-      box-shadow: 0 0 18px var(--gold-glow);
+      border-color: var(--pink-deep);
+      box-shadow: 0 0 18px rgba(255, 62, 127, 0.4);
     }
 
     .unlock-btn {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--pink-main), #c9184a);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff3e7f, #d81b60);
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(255, 62, 127, 0.45);
+      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.4);
       transition: transform 0.25s, box-shadow 0.25s;
     }
 
     .unlock-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(255, 62, 127, 0.65);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(216, 27, 96, 0.55);
     }
 
     .error-msg {
-      color: #ff6b6b;
-      font-size: 0.9rem;
+      color: #c9184a;
+      font-weight: 700;
+      font-size: 0.92rem;
       margin-top: 12px;
       min-height: 22px;
     }
 
-    /* شريط التنقل السريع بين الأقسام */
+    /* 2. مشهد الافتتاح السينمائي المستقل (Ömrim ❤️ 👑 + الشاب والفتاة + الشوكولاتة والوردة) */
+    #intro-stage {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #fff0f6 0%, #ff85ad 55%, #ff3e7f 100%);
+      z-index: 8888;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 35px 15px 25px;
+      overflow: hidden;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #intro-stage.fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* كلمة Ömrim لوحدها متوهجة وتطلع وتنزل */
+    .omrim-hero-wrapper {
+      text-align: center;
+      z-index: 10;
+      margin-top: 10px;
+      animation: floatOmrim 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatOmrim {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-16px) scale(1.07); }
+    }
+
+    .omrim-mega-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow:
+        0 0 15px #ff1e6e,
+        0 0 30px #ff3e7f,
+        0 0 55px #ffd166,
+        0 6px 12px rgba(136, 14, 79, 0.45);
+      letter-spacing: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .omrim-decor-row {
+      font-size: 2rem;
+      margin-top: 6px;
+      letter-spacing: 8px;
+      animation: pulseDecor 1.3s infinite alternate;
+    }
+
+    @keyframes pulseDecor {
+      from { transform: scale(0.95); opacity: 0.85; }
+      to { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* مسرح الشخصيات والشوكولاتة والوردة */
+    .romance-scene {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      height: 310px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    /* الشاب يدخل من الشمال */
+    .boy-actor {
+      position: absolute;
+      left: -220px;
+      bottom: 10px;
+      width: 170px;
+      transition: left 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 12;
+    }
+
+    .romance-scene.meet .boy-actor {
+      left: calc(50% - 175px);
+    }
+
+    /* الفتاة تدخل من اليمين */
+    .girl-actor {
+      position: absolute;
+      right: -220px;
+      bottom: 10px;
+      width: 170px;
+      transition: right 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 12;
+    }
+
+    .romance-scene.meet .girl-actor {
+      right: calc(50% - 175px);
+    }
+
+    /* ذراع الشاب المخفية ورا ضهره ثم تطلع لقدام */
+    .boy-arm-hidden {
+      transform-origin: 75px 115px;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-48deg);
+    }
+
+    .romance-scene.present .boy-arm-hidden {
+      transform: rotate(18deg);
+    }
+
+    /* علبة الشوكولاتة والوردة اللي بيطلعوا من ورا ضهره */
+    .gift-bundle {
+      position: absolute;
+      left: calc(50% - 58px);
+      bottom: 115px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: scale(0.2) translateX(-45px);
+      transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 20;
+    }
+
+    .romance-scene.present .gift-bundle {
+      opacity: 1;
+      transform: scale(1.1) translateX(0);
+    }
+
+    .gift-rose {
+      font-size: 2.5rem;
+      margin-bottom: -8px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+      animation: swayRose 1.5s infinite ease-in-out;
+    }
+
+    @keyframes swayRose {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    /* علبة الشوكولاتة المقفولة اللي بتتفتح مرة واحدة */
+    .choco-box-container {
+      position: relative;
+      width: 92px;
+      height: 68px;
+      perspective: 600px;
+    }
+
+    .choco-base {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #5c2a18, #3b170b);
+      border: 3px solid #ffd166;
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 7px;
+      box-shadow: 0 10px 22px rgba(59, 23, 11, 0.45);
+    }
+
+    .choco-piece {
+      background: radial-gradient(circle at 30% 30%, #8d4930, #4a1e0e);
+      border-radius: 50%;
+      border: 1px solid #d4a373;
+    }
+
+    .choco-lid {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d81b60, #ad1457);
+      border: 3px solid #ffd166;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd166;
+      font-size: 1.5rem;
+      font-weight: 900;
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    /* فتح غطاء علبة الشوكولاتة */
+    .romance-scene.open-choco .choco-lid {
+      transform: rotateX(155deg) translateY(-18px);
+      opacity: 0.15;
+    }
+
+    .choco-sparkles {
+      position: absolute;
+      top: -28px;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .romance-scene.open-choco .choco-sparkles {
+      opacity: 1;
+      animation: popUpSparkle 1s ease-out forwards;
+    }
+
+    @keyframes popUpSparkle {
+      0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+      60% { transform: translateY(-18px) scale(1.3); opacity: 1; }
+      100% { transform: translateY(-28px) scale(1); opacity: 1; }
+    }
+
+    .skip-intro-btn {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--pink-deep);
+      border: 2px solid var(--pink-deep);
+      padding: 8px 22px;
+      border-radius: 30px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      z-index: 20;
+      transition: 0.25s;
+    }
+
+    .skip-intro-btn:hover {
+      background: var(--pink-deep);
+      color: #fff;
+    }
+
+    /* 3. شريط التنقل السريع */
     .quick-nav {
       position: sticky;
       top: 10px;
@@ -177,31 +420,32 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 8px 14px;
-      margin: 0 auto 10px;
-      max-width: 920px;
-      background: rgba(20, 8, 32, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 209, 102, 0.28);
+      padding: 9px 16px;
+      margin: 0 auto 14px;
+      max-width: 940px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 62, 127, 0.35);
       border-radius: 40px;
+      box-shadow: 0 8px 25px rgba(216, 27, 96, 0.18);
     }
 
     .quick-nav a {
-      color: var(--text-light);
+      color: var(--pink-deep);
       text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       padding: 5px 12px;
       border-radius: 20px;
       transition: 0.25s;
     }
 
     .quick-nav a:hover {
-      background: rgba(255, 62, 127, 0.28);
-      color: var(--gold-main);
+      background: var(--pink-bright);
+      color: #fff;
     }
 
-    /* المحتوى الرئيسي */
+    /* 4. المحتوى الرئيسي للموقع */
     #main-content {
       display: none;
       position: relative;
@@ -210,98 +454,72 @@
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    /* الهيرو والانترو المتزامن */
     .hero {
       text-align: center;
-      padding: 42px 15px 30px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      border: 2px solid #fff;
+      border-radius: 32px;
+      padding: 42px 20px 34px;
+      box-shadow: 0 15px 40px rgba(216, 27, 96, 0.2);
+      margin-top: 10px;
     }
 
     .omrim-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, rgba(255, 209, 102, 0.18), rgba(255, 62, 127, 0.22));
-      border: 1.5px solid rgba(255, 209, 102, 0.6);
-      padding: 10px 28px;
+      background: linear-gradient(135deg, #ff3e7f, #ff758c);
+      color: #fff;
+      padding: 8px 26px;
       border-radius: 50px;
-      box-shadow: 0 0 32px rgba(255, 209, 102, 0.32);
-      margin-bottom: 18px;
-      animation: omrimEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes omrimEntrance {
-      0% { opacity: 0; transform: scale(0.55) translateY(-15px); }
-      70% { opacity: 1; transform: scale(1.07) translateY(0); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      box-shadow: 0 8px 20px rgba(255, 62, 127, 0.35);
+      margin-bottom: 16px;
+      animation: floatOmrim 2.5s infinite ease-in-out;
     }
 
     .omrim-word {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 900;
-      color: var(--gold-main);
+      color: #fff;
       letter-spacing: 1.5px;
-      text-shadow: 0 0 15px var(--gold-glow);
-    }
-
-    .omrim-icons {
-      font-size: 1.5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      animation: bounceIcons 1.8s infinite ease-in-out;
-    }
-
-    @keyframes bounceIcons {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
     }
 
     .hero-name {
-      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
       font-weight: 900;
-      line-height: 1.3;
-      background: linear-gradient(to left, #ffffff, #ffd166, #ff85ad, #ffffff);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shineText 4s linear infinite, nameReveal 0.85s ease-out forwards;
-      margin-bottom: 14px;
-    }
-
-    @keyframes shineText {
-      to { background-position: 200% center; }
-    }
-
-    @keyframes nameReveal {
-      0% { opacity: 0; transform: translateY(18px); }
-      100% { opacity: 1; transform: translateY(0); }
+      color: var(--pink-deep);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(255, 62, 127, 0.2);
     }
 
     .hero-subtitle {
       font-family: 'Amiri', serif;
-      font-size: 1.38rem;
-      color: var(--text-muted);
-      max-width: 700px;
-      margin: 0 auto 24px;
+      font-size: 1.42rem;
+      color: var(--text-mid);
+      max-width: 720px;
+      margin: 0 auto 22px;
       line-height: 1.85;
+      font-weight: 700;
     }
 
     .voice-status-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 62, 127, 0.18);
-      border: 1px solid rgba(255, 62, 127, 0.45);
+      background: #ffe4ee;
+      border: 1.5px solid var(--pink-bright);
       padding: 8px 20px;
       border-radius: 30px;
       font-size: 0.92rem;
-      color: #ffd6e5;
+      font-weight: 700;
+      color: var(--pink-deep);
     }
 
     .equalizer {
@@ -313,7 +531,7 @@
 
     .equalizer span {
       width: 3px;
-      background: var(--gold-main);
+      background: var(--pink-deep);
       border-radius: 3px;
       animation: eq 0.8s infinite ease-in-out;
     }
@@ -329,67 +547,72 @@
 
     /* عناوين الأقسام */
     .section-block {
-      margin: 60px 0;
+      margin: 55px 0;
       scroll-margin-top: 75px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .section-header h2 {
-      font-size: 1.85rem;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 26px;
+      border-radius: 50px;
+      font-size: 1.7rem;
       font-weight: 900;
-      color: var(--gold-main);
-      text-shadow: 0 0 15px rgba(255, 209, 102, 0.25);
-      margin-bottom: 6px;
+      color: var(--pink-deep);
+      box-shadow: 0 6px 20px rgba(216, 27, 96, 0.15);
+      margin-bottom: 8px;
     }
 
     .section-header p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-shadow: 0 1px 6px rgba(136, 14, 79, 0.45);
     }
 
     /* عداد الحب */
     .counter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 14px;
-      background: var(--bg-card);
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 16px;
+      background: var(--card-bg);
       backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glass);
-      border-radius: 24px;
+      border: 2px solid #fff;
+      border-radius: 28px;
       padding: 26px 20px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 35px rgba(216, 27, 96, 0.18);
     }
 
     .counter-box {
-      background: rgba(15, 7, 22, 0.65);
-      border: 1px solid rgba(255, 209, 102, 0.22);
-      border-radius: 18px;
-      padding: 16px 10px;
+      background: linear-gradient(145deg, #fff, #ffe6f0);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 20px;
+      padding: 18px 10px;
       text-align: center;
       transition: transform 0.3s;
     }
 
     .counter-box:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-main);
+      transform: translateY(-5px);
+      border-color: var(--pink-deep);
     }
 
     .counter-num {
       display: block;
-      font-size: 2rem;
+      font-size: 2.15rem;
       font-weight: 900;
-      color: var(--pink-main);
-      text-shadow: 0 0 12px rgba(255, 62, 127, 0.5);
+      color: var(--pink-deep);
     }
 
     .counter-label {
-      font-size: 0.9rem;
-      color: var(--gold-main);
-      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      font-weight: 800;
     }
 
     /* محطات حكايتنا Timeline */
@@ -406,115 +629,117 @@
       right: 22px;
       top: 0;
       bottom: 0;
-      width: 3px;
-      background: linear-gradient(to bottom, var(--gold-main), var(--pink-main), transparent);
-      border-radius: 3px;
+      width: 4px;
+      background: #fff;
+      border-radius: 4px;
     }
 
     .timeline-item {
       position: relative;
       padding-right: 58px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .timeline-dot {
       position: absolute;
-      right: 11px;
+      right: 9px;
       top: 18px;
-      width: 25px;
-      height: 25px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: var(--pink-main);
-      border: 3px solid var(--gold-main);
-      box-shadow: 0 0 15px var(--pink-main);
+      background: var(--pink-deep);
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.85rem;
     }
 
     .timeline-card {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 20px 22px;
+      border: 2px solid #fff;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.14);
       transition: 0.3s;
     }
 
     .timeline-card:hover {
-      border-color: var(--gold-main);
-      transform: translateX(-4px);
+      transform: translateX(-5px);
+      border-color: var(--pink-bright);
     }
 
     .timeline-date {
       display: inline-block;
       font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--gold-main);
-      background: rgba(255, 209, 102, 0.12);
-      padding: 3px 12px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--pink-bright);
+      padding: 3px 14px;
       border-radius: 20px;
       margin-bottom: 8px;
     }
 
     .timeline-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       margin-bottom: 6px;
-      color: #fff;
+      color: var(--pink-deep);
+      font-weight: 900;
     }
 
     .timeline-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.7;
+      color: var(--text-dark);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      font-weight: 600;
     }
 
     /* معرض الصور */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 18px;
     }
 
     .photo-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 209, 102, 0.25);
-      border-radius: 18px;
+      background: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
       padding: 10px 10px 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 12px 28px rgba(216, 27, 96, 0.2);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
       cursor: pointer;
       overflow: hidden;
     }
 
     .photo-card:hover {
-      transform: translateY(-6px) scale(1.02);
-      border-color: var(--gold-main);
-      box-shadow: 0 16px 35px rgba(255, 62, 127, 0.35);
+      transform: translateY(-7px) scale(1.03);
+      box-shadow: 0 18px 38px rgba(216, 27, 96, 0.38);
     }
 
     .photo-card img {
       width: 100%;
       height: 240px;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 14px;
       display: block;
     }
 
     .photo-caption {
       margin-top: 10px;
       text-align: center;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #ffe3ec;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--pink-deep);
     }
 
     /* Lightbox لتكبير الصور */
     #lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(5, 2, 10, 0.92);
+      background: rgba(74, 14, 46, 0.92);
       backdrop-filter: blur(10px);
       z-index: 10000;
       display: none;
@@ -531,30 +756,30 @@
     #lightbox img {
       max-width: 92vw;
       max-height: 78vh;
-      border-radius: 18px;
-      border: 2px solid var(--gold-main);
-      box-shadow: 0 0 40px rgba(255, 62, 127, 0.45);
+      border-radius: 20px;
+      border: 4px solid #fff;
+      box-shadow: 0 0 40px rgba(255, 133, 173, 0.6);
     }
 
     #lightbox-caption {
       margin-top: 14px;
-      font-size: 1.15rem;
-      color: var(--gold-main);
-      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff;
+      font-weight: 800;
     }
 
     #lightbox-close {
       position: absolute;
       top: 22px;
       left: 25px;
-      background: var(--pink-main);
-      color: #fff;
+      background: #fff;
+      color: var(--pink-deep);
       border: none;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       font-size: 1.3rem;
-      font-weight: bold;
+      font-weight: 900;
       cursor: pointer;
     }
 
@@ -566,16 +791,16 @@
     }
 
     .video-frame {
-      background: linear-gradient(145deg, rgba(42, 18, 58, 0.8), rgba(18, 8, 28, 0.9));
-      border: 2px solid rgba(255, 209, 102, 0.45);
-      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #fff;
+      border-radius: 26px;
       padding: 14px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 209, 102, 0.15);
+      box-shadow: 0 15px 38px rgba(216, 27, 96, 0.24);
     }
 
     .video-frame video {
       width: 100%;
-      border-radius: 16px;
+      border-radius: 18px;
       max-height: 420px;
       background: #000;
       display: block;
@@ -584,56 +809,57 @@
     .video-label {
       text-align: center;
       margin-top: 12px;
-      font-weight: 700;
-      color: var(--gold-main);
-      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--pink-deep);
+      font-size: 1.08rem;
     }
 
     /* مولد أسباب الحب التفاعلي */
     .reasons-box {
-      background: linear-gradient(135deg, rgba(255, 62, 127, 0.18), rgba(255, 209, 102, 0.12));
-      border: 1.5px solid rgba(255, 209, 102, 0.45);
-      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #fff;
+      border-radius: 28px;
       padding: 34px 24px;
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 15px 38px rgba(216, 27, 96, 0.2);
     }
 
     .reason-display {
       font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: #fff;
-      min-height: 75px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      min-height: 80px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 18px 0 24px;
-      padding: 15px;
-      background: rgba(12, 5, 18, 0.55);
-      border-radius: 18px;
-      border: 1px dashed rgba(255, 133, 173, 0.4);
+      margin: 14px 0 24px;
+      padding: 16px;
+      background: #fff0f6;
+      border-radius: 20px;
+      border: 2px dashed var(--pink-soft);
       line-height: 1.7;
     }
 
     .magic-btn {
-      background: linear-gradient(135deg, var(--gold-main), #f77f00);
-      color: #1a0826;
+      background: linear-gradient(135deg, #ff3e7f, #d81b60);
+      color: #fff;
       border: none;
-      padding: 13px 30px;
+      padding: 14px 32px;
       border-radius: 50px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 209, 102, 0.4);
+      box-shadow: 0 8px 25px rgba(216, 27, 96, 0.35);
       transition: transform 0.25s, box-shadow 0.25s;
     }
 
     .magic-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 12px 30px rgba(255, 209, 102, 0.65);
+      transform: scale(1.06);
+      box-shadow: 0 12px 30px rgba(216, 27, 96, 0.5);
     }
 
     /* أظرف افتحي لما */
@@ -644,18 +870,17 @@
     }
 
     .envelope-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #fff;
+      border-radius: 22px;
       padding: 22px;
       cursor: pointer;
       transition: 0.35s;
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.14);
     }
 
     .envelope-card:hover {
-      border-color: var(--pink-main);
+      border-color: var(--pink-bright);
       transform: translateY(-4px);
     }
 
@@ -663,9 +888,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 700;
+      font-weight: 900;
       font-size: 1.08rem;
-      color: var(--gold-main);
+      color: var(--pink-deep);
     }
 
     .envelope-body {
@@ -673,20 +898,21 @@
       overflow: hidden;
       opacity: 0;
       transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
-      color: #f8e1ec;
+      color: var(--text-dark);
+      font-weight: 600;
       line-height: 1.85;
       font-size: 0.98rem;
     }
 
     .envelope-card.open .envelope-body {
-      max-height: 360px;
+      max-height: 380px;
       opacity: 1;
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1.5px dashed var(--pink-soft);
     }
 
-    /* قسم رسائل ما قبل النوم (Bedtime Notes) */
+    /* قسم رسائل ما قبل النوم */
     .bedtime-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -694,22 +920,23 @@
     }
 
     .bedtime-card {
-      background: linear-gradient(155deg, rgba(22, 12, 48, 0.85), rgba(45, 16, 60, 0.72));
-      border: 1px solid rgba(162, 155, 254, 0.35);
-      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fff;
+      border-radius: 24px;
       padding: 24px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(216, 27, 96, 0.16);
       transition: 0.3s;
     }
 
     .bedtime-card:hover {
-      border-color: var(--gold-main);
       transform: translateY(-4px);
+      border-color: var(--pink-bright);
     }
 
     .bedtime-card h3 {
-      color: var(--gold-main);
-      font-size: 1.18rem;
+      color: var(--pink-deep);
+      font-size: 1.2rem;
+      font-weight: 900;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -718,12 +945,13 @@
 
     .bedtime-card p {
       font-family: 'Amiri', serif;
-      font-size: 1.28rem;
+      font-size: 1.32rem;
+      font-weight: 700;
       line-height: 1.9;
-      color: #f3e5f5;
+      color: var(--text-dark);
     }
 
-    /* قائمة أمنياتنا سوا Bucket List */
+    /* قائمة أمنياتنا سوا */
     .bucket-list {
       max-width: 740px;
       margin: 0 auto;
@@ -732,43 +960,45 @@
     }
 
     .bucket-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #fff;
+      border-radius: 18px;
       padding: 15px 20px;
       display: flex;
       align-items: center;
       gap: 14px;
       cursor: pointer;
+      font-weight: 700;
+      color: var(--text-dark);
       transition: 0.25s;
     }
 
     .bucket-item:hover {
-      border-color: var(--gold-main);
+      border-color: var(--pink-bright);
     }
 
     .bucket-check {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      border: 2px solid var(--gold-main);
+      border: 2px solid var(--pink-deep);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      color: #12071a;
+      font-weight: 900;
+      color: #fff;
       background: transparent;
       flex-shrink: 0;
       transition: 0.25s;
     }
 
     .bucket-item.done .bucket-check {
-      background: var(--gold-main);
+      background: var(--pink-deep);
     }
 
     .bucket-item.done span {
       text-decoration: line-through;
-      color: var(--text-muted);
+      opacity: 0.65;
     }
 
     /* الرسائل العميقة وميثاق الحب الختامي */
@@ -780,32 +1010,34 @@
     }
 
     .deep-letter {
-      background: linear-gradient(160deg, rgba(38, 15, 54, 0.88), rgba(16, 6, 24, 0.94));
-      border: 1.5px solid rgba(255, 209, 102, 0.42);
-      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid #fff;
+      border-radius: 30px;
       padding: 36px 28px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 18px 45px rgba(216, 27, 96, 0.22);
     }
 
     .deep-letter h3 {
-      color: var(--pink-soft);
-      font-size: 1.4rem;
+      color: var(--pink-bright);
+      font-size: 1.45rem;
+      font-weight: 900;
       margin-bottom: 14px;
     }
 
     .deep-letter p {
       font-family: 'Amiri', serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
+      font-weight: 700;
       line-height: 2.05;
-      color: #fff0f5;
+      color: var(--text-dark);
       margin-bottom: 16px;
     }
 
     .signature {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 900;
-      color: var(--gold-main);
+      color: var(--pink-deep);
       margin-top: 14px;
     }
 
@@ -817,9 +1049,9 @@
       transform: translateX(-50%);
       width: 94%;
       max-width: 660px;
-      background: rgba(22, 9, 34, 0.94);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 209, 102, 0.48);
+      border: 2px solid var(--pink-bright);
       border-radius: 50px;
       padding: 10px 20px;
       display: flex;
@@ -827,7 +1059,7 @@
       justify-content: space-between;
       gap: 12px;
       z-index: 900;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 10px 30px rgba(216, 27, 96, 0.3);
     }
 
     .track-info {
@@ -838,9 +1070,9 @@
     }
 
     .track-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--gold-main);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--pink-deep);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -854,8 +1086,8 @@
     }
 
     .ctrl-btn {
-      background: rgba(255, 62, 127, 0.24);
-      border: 1px solid rgba(255, 62, 127, 0.52);
+      background: var(--pink-bright);
+      border: none;
       color: #fff;
       width: 36px;
       height: 36px;
@@ -869,19 +1101,20 @@
     }
 
     .ctrl-btn:hover {
-      background: var(--pink-main);
+      background: var(--pink-deep);
+      transform: scale(1.08);
     }
   </style>
 </head>
 <body>
 
-  <!-- حاوية القلوب والتيجان المتساقطة -->
+  <!-- حاوية القلوب والورود والتيجان المتطايرة -->
   <div id="particles-container"></div>
 
-  <!-- شاشة القفل -->
+  <!-- 1. شاشة القفل -->
   <div id="lock-screen">
     <div class="lock-box">
-      <div class="lock-crown">👑❤️</div>
+      <div class="lock-crown">👑💖</div>
       <h1 class="lock-title">عالم آية (قرقوشه)</h1>
       <p class="lock-sub">اكتبي تاريخ بداية أجمل حكاية في عمري عشان الباب يفتحلك</p>
       <input type="text" id="password-input" class="pass-input" placeholder="DD/M/YYYY" autocomplete="off" />
@@ -890,10 +1123,90 @@
     </div>
   </div>
 
-  <!-- المحتوى الرئيسي -->
+  <!-- 2. مشهد الافتتاح المستقل (Ömrim ❤️ 👑 لوحدها + الشاب والفتاة + الشوكولاتة والوردة) -->
+  <div id="intro-stage">
+    <div class="omrim-hero-wrapper">
+      <div class="omrim-mega-title">
+        <span>Ömrim</span>
+        <span>❤️ 👑</span>
+      </div>
+      <div class="omrim-decor-row">💖 🌹 ✨ 👑 💕 🍫 ❤️</div>
+    </div>
+
+    <div class="romance-scene" id="romance-scene">
+      <!-- الشاب يدخل من الشمال (بدون دقن ولا نضارة) ومخبي إيده ورا ضهره -->
+      <svg class="boy-actor" viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- أرجل -->
+        <rect x="65" y="175" width="18" height="70" rx="8" fill="#1e293b"/>
+        <rect x="92" y="175" width="18" height="70" rx="8" fill="#1e293b"/>
+        <!-- حذاء -->
+        <rect x="63" y="238" width="26" height="12" rx="6" fill="#ffffff"/>
+        <rect x="90" y="238" width="26" height="12" rx="6" fill="#ffffff"/>
+        <!-- الجسم (قميص أنيق) -->
+        <rect x="58" y="95" width="60" height="86" rx="20" fill="#2563eb"/>
+        <!-- الرقبة والرأس -->
+        <rect x="78" y="75" width="20" height="24" rx="8" fill="#f1c27d"/>
+        <circle cx="88" cy="52" r="28" fill="#f1c27d"/>
+        <!-- شعر ناعم مرتب -->
+        <path d="M60 48 C60 22, 116 22, 116 48 C110 34, 66 34, 60 48 Z" fill="#1f1f1f"/>
+        <!-- عين وابتسامة -->
+        <circle cx="98" cy="50" r="3.5" fill="#1f1f1f"/>
+        <path d="M92 62 Q99 68 105 61" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- الذراع اللي بتتحرك من ورا الضهر لقدام -->
+        <g class="boy-arm-hidden">
+          <rect x="76" y="108" width="56" height="16" rx="8" fill="#f1c27d"/>
+        </g>
+      </svg>
+
+      <!-- الهدية: وردة وعلبة شوكولاتة بتتفتح مرة واحدة -->
+      <div class="gift-bundle">
+        <div class="choco-sparkles">💖 ✨ 👑 💖</div>
+        <div class="gift-rose">🌹</div>
+        <div class="choco-box-container">
+          <div class="choco-base">
+            <div class="choco-piece"></div>
+            <div class="choco-piece"></div>
+            <div class="choco-piece"></div>
+            <div class="choco-piece"></div>
+            <div class="choco-piece"></div>
+            <div class="choco-piece"></div>
+          </div>
+          <div class="choco-lid">❤️</div>
+        </div>
+      </div>
+
+      <!-- الفتاة تدخل من اليمين -->
+      <svg class="girl-actor" viewBox="0 0 180 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- شعر طويل -->
+        <path d="M58 50 C52 100, 128 100, 122 50 Z" fill="#2c1608"/>
+        <!-- فستان بينك -->
+        <path d="M68 95 L112 95 L128 195 L52 195 Z" fill="#ff3e7f"/>
+        <!-- أرجل -->
+        <rect x="72" y="195" width="14" height="50" rx="7" fill="#f1c27d"/>
+        <rect x="94" y="195" width="14" height="50" rx="7" fill="#f1c27d"/>
+        <!-- حذاء -->
+        <rect x="66" y="238" width="22" height="11" rx="5" fill="#d81b60"/>
+        <rect x="88" y="238" width="22" height="11" rx="5" fill="#d81b60"/>
+        <!-- الرقبة والرأس -->
+        <rect x="81" y="75" width="18" height="22" rx="8" fill="#f1c27d"/>
+        <circle cx="90" cy="52" r="26" fill="#f1c27d"/>
+        <!-- تاج صغير فوق رأسها -->
+        <text x="76" y="24" font-size="22">👑</text>
+        <!-- عين وابتسامة فرحة -->
+        <circle cx="80" cy="50" r="3.5" fill="#1f1f1f"/>
+        <path d="M74 61 Q81 68 88 61" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- ذراع ممدودة تستلم الهدية -->
+        <rect x="44" y="112" width="42" height="14" rx="7" fill="#f1c27d" transform="rotate(-15 80 115)"/>
+      </svg>
+    </div>
+
+    <button class="skip-intro-btn" onclick="finishIntroStage()">دخول لعالمنا 💖 ⬅</button>
+  </div>
+
+  <!-- 3. المحتوى الرئيسي للموقع -->
   <div id="main-content">
     
-    <!-- شريط تنقل سريع يسهل الوصول لأي قسم -->
+    <!-- شريط تنقل سريع -->
     <nav class="quick-nav">
       <a href="#sec-counter">⏳ عدادنا</a>
       <a href="#sec-timeline">✨ حكايتنا</a>
@@ -908,23 +1221,23 @@
 
     <div class="container">
 
-      <!-- 1. قسم البداية والترحيب المتزامن بالظبط مع بداية اسم آية -->
+      <!-- الهيرو -->
       <header class="hero">
-        <div class="omrim-badge" id="omrim-badge">
+        <div class="omrim-badge">
           <span class="omrim-word">Ömrim</span>
-          <span class="omrim-icons">❤️ 👑</span>
+          <span>❤️ 👑</span>
         </div>
-        <h1 class="hero-name" id="hero-name">آية (قرقوشه) .. ملكة قلبي</h1>
+        <h1 class="hero-name">آية (قرقوشه) .. ملكة قلبي</h1>
         <p class="hero-subtitle">
           من يوم <strong>16/8/2024</strong> والدنيا كلها اتغيرت في عيني.. كل صورة هنا، وكل أغنية، وكل كلمة اتعملت مخصوص عشان تفضل شاهدة إني بحبك النهاردة وبكرة ولآخر العمر.
         </p>
-        <div class="voice-status-pill" id="voice-status">
+        <div class="voice-status-pill">
           <div class="equalizer"><span></span><span></span><span></span><span></span></div>
-          <span id="status-text">رسالة خاصة لـ Ömrim ❤️ 👑 شغالة دلوقتي...</span>
+          <span id="status-text">أجمل أغاني حبنا شغالة ليكي يا Ömrim ❤️ 👑</span>
         </div>
       </header>
 
-      <!-- 2. عداد الحب -->
+      <!-- عداد الحب -->
       <section class="section-block" id="sec-counter">
         <div class="section-header">
           <h2>⏳ كل ثانية وإنتي معايا</h2>
@@ -938,7 +1251,7 @@
         </div>
       </section>
 
-      <!-- 3. محطات حكايتنا -->
+      <!-- محطات حكايتنا -->
       <section class="section-block" id="sec-timeline">
         <div class="section-header">
           <h2>✨ محطات في حكايتنا</h2>
@@ -980,7 +1293,7 @@
         </div>
       </section>
 
-      <!-- 4. معرض الـ 19 صورة -->
+      <!-- معرض الـ 19 صورة -->
       <section class="section-block" id="sec-gallery">
         <div class="section-header">
           <h2>📸 ألبوم ذكرياتنا (19 لحظة من الجنة)</h2>
@@ -989,7 +1302,7 @@
         <div class="gallery-grid" id="gallery-grid"></div>
       </section>
 
-      <!-- 5. قسم الفيديوهات -->
+      <!-- قسم الفيديوهات -->
       <section class="section-block" id="sec-videos">
         <div class="section-header">
           <h2>🎬 أحلى لحظاتنا بالفيديو</h2>
@@ -1011,7 +1324,7 @@
         </div>
       </section>
 
-      <!-- 6. مولد أسباب الحب التفاعلي -->
+      <!-- مولد أسباب الحب التفاعلي -->
       <section class="section-block" id="sec-reasons">
         <div class="section-header">
           <h2>💝 ليه بحبك يا قرقوشه؟</h2>
@@ -1025,7 +1338,7 @@
         </div>
       </section>
 
-      <!-- 7. أظرف افتحي لما (كاملة بكل التفاصيل) -->
+      <!-- أظرف افتحي لما -->
       <section class="section-block" id="sec-letters">
         <div class="section-header">
           <h2>💌 أظرف سرية.. افتحيها وقت ما تحتاجيها</h2>
@@ -1067,7 +1380,7 @@
         </div>
       </section>
 
-      <!-- 8. قسم خاص: رسائل تقرأيها قبل ما تنامي (موجود بالكامل) -->
+      <!-- همسات قبل ما تنامي -->
       <section class="section-block" id="sec-bedtime">
         <div class="section-header">
           <h2>🌙 همسات ليكي قبل ما تنامي</h2>
@@ -1095,7 +1408,7 @@
         </div>
       </section>
 
-      <!-- 9. قائمة أمنياتنا سوا -->
+      <!-- قائمة أمنياتنا سوا -->
       <section class="section-block" id="sec-bucket">
         <div class="section-header">
           <h2>🌟 أحلامنا وأمنياتنا سوا</h2>
@@ -1110,7 +1423,7 @@
         </div>
       </section>
 
-      <!-- 10. الرسائل العميقة وميثاق الحب الختامي (في الآخر خالص بكل التفاصيل) -->
+      <!-- الرسائل العميقة في الآخر خالص -->
       <section class="section-block" id="sec-deep">
         <div class="section-header">
           <h2>👑 رسائل من أعماق قلبي ليكي</h2>
@@ -1151,7 +1464,7 @@
   <div class="music-bar" id="music-bar" style="display:none;">
     <div class="track-info">
       <span>🎵</span>
-      <span class="track-title" id="track-title">رسالة Ömrim ❤️ 👑</span>
+      <span class="track-title" id="track-title">أجمل أغانينا ليكي ❤️ 👑</span>
     </div>
     <div class="player-controls">
       <button class="ctrl-btn" onclick="prevTrack()" title="السابق">⏮</button>
@@ -1161,28 +1474,28 @@
   </div>
 
   <script>
-    // قائمة الأغاني بالشقلوب (من 11 لـ 1 ما عدا 3 لأنه الانترو المتزامن مع الاسم)
+    // ترتيب الأغاني الرومانسي المتناسق مع جو الموقع (بعد انترو 3.mpeg)
     const playlist = [
-      { file: '11.mpeg', title: 'أغنية حبنا #1 (الأجمل ليكي) 💖' },
-      { file: '10.mpeg', title: 'أغنية حبنا #2 ✨' },
-      { file: '9.mpeg',  title: 'أغنية حبنا #3 👑' },
-      { file: '8.mpeg',  title: 'أغنية حبنا #4 ❤️' },
-      { file: '7.mpeg',  title: 'أغنية حبنا #5 🌹' },
-      { file: '6.mpeg',  title: 'أغنية حبنا #6 💫' },
-      { file: '5.mpeg',  title: 'أغنية حبنا #7 🎶' },
-      { file: '4.mpeg',  title: 'أغنية حبنا #8 💕' },
-      { file: '2.mpeg',  title: 'أغنية حبنا #9 🌸' },
-      { file: '1.mpeg',  title: 'أغنية حبنا #10 💞' }
+      { file: '1.mpeg',  title: 'أغنية حبنا #1 (بداية حكايتنا) 💖' },
+      { file: '2.mpeg',  title: 'أغنية حبنا #2 (ملكة قلبي) 👑' },
+      { file: '4.mpeg',  title: 'أغنية حبنا #3 (أجمل إحساس) ❤️' },
+      { file: '5.mpeg',  title: 'أغنية حبنا #4 (ضحكتك بالدنيا) ✨' },
+      { file: '6.mpeg',  title: 'أغنية حبنا #5 (قرقوشة روحي) 🌹' },
+      { file: '7.mpeg',  title: 'أغنية حبنا #6 (عشقي الأبدي) 💕' },
+      { file: '8.mpeg',  title: 'أغنية حبنا #7 (نور حياتي) 🌟' },
+      { file: '9.mpeg',  title: 'أغنية حبنا #8 (معاكي للأبد) 💞' },
+      { file: '10.mpeg', title: 'أغنية حبنا #9 (أمان قلبي) 🌸' },
+      { file: '11.mpeg', title: 'أغنية حبنا #10 (كل دنيتي) 💓' }
     ];
 
     let currentTrackIndex = 0;
-    let isIntroPlaying = false;
+    let isIntroActive = false;
     let wasPlayingBeforeVideo = false;
+    let introTimers = [];
 
     const introAudio = document.getElementById('intro-audio');
     const bgAudio = document.getElementById('bg-audio');
 
-    // التحقق من الباسورد
     document.getElementById('password-input').addEventListener('keypress', function(e) {
       if (e.key === 'Enter') checkPassword();
     });
@@ -1191,34 +1504,73 @@
       const val = document.getElementById('password-input').value.trim();
       if (val === '16/8/2024' || val === '16/08/2024') {
         const lockScreen = document.getElementById('lock-screen');
-        const mainContent = document.getElementById('main-content');
-        const musicBar = document.getElementById('music-bar');
-
         lockScreen.classList.add('unlocked');
-        setTimeout(() => { lockScreen.style.display = 'none'; }, 900);
+        setTimeout(() => { lockScreen.style.display = 'none'; }, 800);
 
-        mainContent.style.display = 'block';
-        musicBar.style.display = 'flex';
-
-        // تشغيل الانترو (Ömrim) في نفس لحظة ظهور اسم آية
-        isIntroPlaying = true;
-        introAudio.play().catch(() => {
-          startPlaylist();
-        });
-
-        introAudio.onended = function() {
-          isIntroPlaying = false;
-          startPlaylist();
-        };
-
-        burstHearts();
+        startIntroStage();
       } else {
         document.getElementById('error-msg').textContent = 'التاريخ غلط يا قرقوشه.. جربي تاني (16/8/2024) ❤️';
       }
     }
 
-    function startPlaylist() {
-      isIntroPlaying = false;
+    function startIntroStage() {
+      isIntroActive = true;
+      const introStage = document.getElementById('intro-stage');
+      const scene = document.getElementById('romance-scene');
+      introStage.style.display = 'flex';
+
+      // انفجار قلوب وتيجان وورود
+      burstHearts(28);
+
+      // تشغيل صوت الانترو (Ömrim)
+      introAudio.play().catch(() => {});
+
+      // تسلسل حركة الشاب والفتاة والشوكولاتة والوردة
+      introTimers.push(setTimeout(() => {
+        scene.classList.add('meet'); // الشاب والفتاة يقربوا من بعض
+      }, 300));
+
+      introTimers.push(setTimeout(() => {
+        scene.classList.add('present'); // يطلع الشوكولاتة والوردة من ورا ضهره
+        burstHearts(20);
+      }, 2100));
+
+      introTimers.push(setTimeout(() => {
+        scene.classList.add('open-choco'); // علبة الشوكولاتة تتفتح مرة واحدة ويقدمهالها
+        burstHearts(25);
+      }, 3100));
+
+      // لما صوت الانترو يخلص يدخل تلقائياً على الموقع الرئيسي
+      introAudio.onended = function() {
+        finishIntroStage();
+      };
+
+      // أمان إضافي لو الصوت اتأخر أو ما اشتغلش يقفل المشهد بعد 8.5 ثواني
+      introTimers.push(setTimeout(() => {
+        if (isIntroActive) finishIntroStage();
+      }, 8500));
+    }
+
+    function finishIntroStage() {
+      if (!isIntroActive) return;
+      isIntroActive = false;
+      introTimers.forEach(t => clearTimeout(t));
+      introAudio.pause();
+
+      const introStage = document.getElementById('intro-stage');
+      const mainContent = document.getElementById('main-content');
+      const musicBar = document.getElementById('music-bar');
+
+      introStage.classList.add('fade-out');
+      setTimeout(() => {
+        introStage.style.display = 'none';
+      }, 950);
+
+      mainContent.style.display = 'block';
+      musicBar.style.display = 'flex';
+      burstHearts(18);
+
+      // تشغيل الأغاني بالترتيب الانسيابي
       loadAndPlayTrack(0);
     }
 
@@ -1238,39 +1590,27 @@
     };
 
     function togglePlayPause() {
-      const activeAudio = isIntroPlaying ? introAudio : bgAudio;
-      if (activeAudio.paused) {
-        activeAudio.play();
+      if (bgAudio.paused) {
+        bgAudio.play();
         document.getElementById('play-pause-btn').textContent = '⏸';
       } else {
-        activeAudio.pause();
+        bgAudio.pause();
         document.getElementById('play-pause-btn').textContent = '▶';
       }
     }
 
     function nextTrack() {
-      if (isIntroPlaying) {
-        introAudio.pause();
-        startPlaylist();
-      } else {
-        loadAndPlayTrack(currentTrackIndex + 1);
-      }
+      loadAndPlayTrack(currentTrackIndex + 1);
     }
 
     function prevTrack() {
-      if (isIntroPlaying) {
-        introAudio.currentTime = 0;
-      } else {
-        loadAndPlayTrack(currentTrackIndex - 1);
-      }
+      loadAndPlayTrack(currentTrackIndex - 1);
     }
 
-    // إيقاف الموسيقى مؤقتاً عند تشغيل الفيديوهات
     function pauseBgMusic() {
-      const activeAudio = isIntroPlaying ? introAudio : bgAudio;
-      if (!activeAudio.paused) {
+      if (!bgAudio.paused) {
         wasPlayingBeforeVideo = true;
-        activeAudio.pause();
+        bgAudio.pause();
         document.getElementById('play-pause-btn').textContent = '▶';
       }
     }
@@ -1278,13 +1618,12 @@
     function resumeBgMusic() {
       if (wasPlayingBeforeVideo) {
         wasPlayingBeforeVideo = false;
-        const activeAudio = isIntroPlaying ? introAudio : bgAudio;
-        activeAudio.play();
+        bgAudio.play();
         document.getElementById('play-pause-btn').textContent = '⏸';
       }
     }
 
-    // بناء معرض الـ 19 صورة
+    // معرض الـ 19 صورة
     const captions = [
       "أجمل بداية لينا ❤️", "ضحكتك بالدنيا 👑", "قرقوشة قلبي 💖", "نظرة عيونك سحر ✨",
       "أحلى خروجة سوا 🌹", "معاكي بحس بالأمان 💫", "ملكة على عرش قلبي 👑", "ذكرياتنا الحلوة 📸",
@@ -1316,7 +1655,7 @@
       document.getElementById('lightbox').classList.remove('active');
     }
 
-    // عداد الحب الحي منذ 16/8/2024
+    // عداد الحب
     const startDate = new Date('2024-08-16T00:00:00');
     function updateCounter() {
       const now = new Date();
@@ -1348,34 +1687,33 @@
     function nextReason() {
       reasonIdx = (reasonIdx + 1) % reasons.length;
       document.getElementById('reason-text').textContent = reasons[reasonIdx];
-      burstHearts();
+      burstHearts(16);
     }
 
-    // قائمة الأمنيات
     function toggleBucket(el) {
       el.classList.toggle('done');
-      if (el.classList.contains('done')) burstHearts();
+      if (el.classList.contains('done')) burstHearts(14);
     }
 
-    // القلوب والتيجان المتساقطة
-    const symbols = ['❤️', '💖', '👑', '✨', '💕', '🌹'];
+    // القلوب والورود والتيجان المتطايرة بكثافة
+    const symbols = ['❤️', '💖', '👑', '🌹', '💕', '✨', '🍫', '💓'];
     function createParticle() {
       const container = document.getElementById('particles-container');
       const el = document.createElement('div');
       el.className = 'floating-item';
       el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
       el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (Math.random() * 14 + 14) + 'px';
-      const duration = Math.random() * 5 + 6;
+      el.style.fontSize = (Math.random() * 18 + 16) + 'px';
+      const duration = Math.random() * 4 + 4.5;
       el.style.animationDuration = duration + 's';
       container.appendChild(el);
       setTimeout(() => el.remove(), duration * 1000);
     }
-    setInterval(createParticle, 650);
+    setInterval(createParticle, 320);
 
-    function burstHearts() {
-      for (let i = 0; i < 14; i++) {
-        setTimeout(createParticle, i * 70);
+    function burstHearts(count = 16) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createParticle, i * 60);
       }
     }
   </script>
